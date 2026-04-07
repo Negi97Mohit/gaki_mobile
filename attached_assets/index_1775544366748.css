@@ -1,0 +1,4416 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.font-pixel {
+  font-family: 'Press Start 2P', cursive;
+}
+
+@font-face {
+  font-family: geist-sans;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.0.1/files/geist-sans-latin-400-normal.woff2");
+}
+
+@font-face {
+  font-family: Cyber;
+  src: url("https://assets.codepen.io/605876/Blender-Pro-Bold.otf");
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-app: geist-sans;
+  }
+
+  * {
+    font-family: var(--font-app, geist-sans), system-ui, sans-serif;
+  }
+
+  /* ===== DEFAULT THEME (Yellow/Gold) ===== */
+  :root,
+  .theme-default {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 3%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3%;
+    --primary: 45 93% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 45 93% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 58%;
+    --input: 0 0% 62%;
+    --ring: 45 93% 47%;
+    --radius: 0.5rem;
+  }
+
+  .dark.theme-default,
+  .theme-default.dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 48 96% 53%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 72%;
+    --accent: 48 96% 53%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 28%;
+    --input: 0 0% 22%;
+    --ring: 48 96% 53%;
+  }
+
+  /* ===== OCEAN THEME (Blue) ===== */
+  .theme-ocean {
+    --background: 200 20% 98%;
+    --foreground: 200 20% 5%;
+    --card: 200 20% 96%;
+    --card-foreground: 200 20% 5%;
+    --popover: 200 20% 98%;
+    --popover-foreground: 200 20% 5%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 15% 92%;
+    --secondary-foreground: 200 20% 10%;
+    --muted: 200 15% 90%;
+    --muted-foreground: 200 10% 38%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 15% 58%;
+    --input: 200 15% 62%;
+    --ring: 199 89% 48%;
+  }
+
+  .dark.theme-ocean,
+  .theme-ocean.dark {
+    --background: 210 25% 8%;
+    --foreground: 200 15% 95%;
+    --card: 210 25% 12%;
+    --card-foreground: 200 15% 95%;
+    --popover: 210 25% 10%;
+    --popover-foreground: 200 15% 95%;
+    --primary: 199 89% 65%;
+    --primary-foreground: 210 25% 8%;
+    --secondary: 210 20% 20%;
+    --secondary-foreground: 200 15% 92%;
+    --muted: 210 20% 18%;
+    --muted-foreground: 200 10% 70%;
+    --accent: 199 89% 65%;
+    --accent-foreground: 210 25% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 30%;
+    --input: 210 20% 25%;
+    --ring: 199 89% 65%;
+  }
+
+  /* ===== FOREST THEME (Green) ===== */
+  .theme-forest {
+    --background: 140 20% 98%;
+    --foreground: 140 20% 5%;
+    --card: 140 20% 96%;
+    --card-foreground: 140 20% 5%;
+    --popover: 140 20% 98%;
+    --popover-foreground: 140 20% 5%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 140 15% 92%;
+    --secondary-foreground: 140 20% 10%;
+    --muted: 140 15% 90%;
+    --muted-foreground: 140 10% 38%;
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 15% 58%;
+    --input: 140 15% 62%;
+    --ring: 142 71% 45%;
+  }
+
+  .dark.theme-forest,
+  .theme-forest.dark {
+    --background: 150 25% 7%;
+    --foreground: 140 15% 95%;
+    --card: 150 25% 11%;
+    --card-foreground: 140 15% 95%;
+    --popover: 150 25% 9%;
+    --popover-foreground: 140 15% 95%;
+    --primary: 142 71% 60%;
+    --primary-foreground: 150 25% 7%;
+    --secondary: 150 20% 18%;
+    --secondary-foreground: 140 15% 92%;
+    --muted: 150 20% 16%;
+    --muted-foreground: 140 10% 70%;
+    --accent: 142 71% 60%;
+    --accent-foreground: 150 25% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 20% 28%;
+    --input: 150 20% 24%;
+    --ring: 142 71% 60%;
+  }
+
+  /* ===== SUNSET THEME (Orange) ===== */
+  .theme-sunset {
+    --background: 30 30% 98%;
+    --foreground: 20 25% 5%;
+    --card: 30 25% 96%;
+    --card-foreground: 20 25% 5%;
+    --popover: 30 30% 98%;
+    --popover-foreground: 20 25% 5%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 20% 92%;
+    --secondary-foreground: 20 20% 12%;
+    --muted: 30 18% 90%;
+    --muted-foreground: 20 15% 38%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 18% 58%;
+    --input: 30 18% 62%;
+    --ring: 25 95% 53%;
+  }
+
+  .dark.theme-sunset,
+  .theme-sunset.dark {
+    --background: 15 30% 7%;
+    --foreground: 30 20% 95%;
+    --card: 15 28% 11%;
+    --card-foreground: 30 20% 95%;
+    --popover: 15 28% 9%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 24 95% 60%;
+    --primary-foreground: 15 30% 7%;
+    --secondary: 15 22% 18%;
+    --secondary-foreground: 30 18% 92%;
+    --muted: 15 22% 16%;
+    --muted-foreground: 30 15% 70%;
+    --accent: 24 95% 60%;
+    --accent-foreground: 15 30% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 15 22% 28%;
+    --input: 15 22% 24%;
+    --ring: 24 95% 60%;
+  }
+
+  /* ===== OBSIDIAN LUXE THEME (Ultra-dark elegance) ===== */
+  .theme-obsidian {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 3%;
+    --card: 0 0% 94%;
+    --card-foreground: 0 0% 3%;
+    --popover: 0 0% 96%;
+    --popover-foreground: 0 0% 3%;
+    --primary: 0 0% 12%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 88%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 58%;
+    --input: 0 0% 62%;
+    --ring: 0 0% 12%;
+  }
+
+  .dark.theme-obsidian,
+  .theme-obsidian.dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 94%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 94%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 0 0% 94%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 68%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 24%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 94%;
+  }
+
+  /* ===== CHAMPAGNE TOAST THEME (Warm gold elegance) ===== */
+  .theme-champagne {
+    --background: 45 40% 97%;
+    --foreground: 35 30% 5%;
+    --card: 45 35% 95%;
+    --card-foreground: 35 30% 5%;
+    --popover: 45 40% 97%;
+    --popover-foreground: 35 30% 5%;
+    --primary: 43 50% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 25% 92%;
+    --secondary-foreground: 35 25% 12%;
+    --muted: 45 20% 90%;
+    --muted-foreground: 35 15% 38%;
+    --accent: 43 50% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 20% 58%;
+    --input: 45 22% 62%;
+    --ring: 43 50% 56%;
+  }
+
+  .dark.theme-champagne,
+  .theme-champagne.dark {
+    --background: 35 25% 8%;
+    --foreground: 45 30% 94%;
+    --card: 35 22% 12%;
+    --card-foreground: 45 30% 94%;
+    --popover: 35 22% 10%;
+    --popover-foreground: 45 30% 94%;
+    --primary: 48 70% 75%;
+    --primary-foreground: 35 25% 8%;
+    --secondary: 35 18% 18%;
+    --secondary-foreground: 45 25% 90%;
+    --muted: 35 16% 16%;
+    --muted-foreground: 45 15% 70%;
+    --accent: 48 70% 75%;
+    --accent-foreground: 35 25% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 18% 28%;
+    --input: 35 18% 24%;
+    --ring: 48 70% 75%;
+  }
+
+  /* ===== EMERALD NOIR THEME (Art deco luxury) ===== */
+  .theme-emeraldNoir {
+    --background: 160 25% 97%;
+    --foreground: 160 40% 5%;
+    --card: 160 22% 95%;
+    --card-foreground: 160 40% 5%;
+    --popover: 160 25% 97%;
+    --popover-foreground: 160 40% 5%;
+    --primary: 160 60% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 18% 92%;
+    --secondary-foreground: 160 30% 12%;
+    --muted: 160 15% 90%;
+    --muted-foreground: 160 12% 38%;
+    --accent: 45 50% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 15% 58%;
+    --input: 160 15% 62%;
+    --ring: 160 60% 35%;
+  }
+
+  .dark.theme-emeraldNoir,
+  .theme-emeraldNoir.dark {
+    --background: 165 35% 6%;
+    --foreground: 160 20% 94%;
+    --card: 165 32% 10%;
+    --card-foreground: 160 20% 94%;
+    --popover: 165 32% 8%;
+    --popover-foreground: 160 20% 94%;
+    --primary: 145 63% 49%;
+    --primary-foreground: 165 35% 6%;
+    --secondary: 165 25% 16%;
+    --secondary-foreground: 160 18% 90%;
+    --muted: 165 22% 14%;
+    --muted-foreground: 160 12% 70%;
+    --accent: 43 50% 56%;
+    --accent-foreground: 165 35% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 165 22% 26%;
+    --input: 165 22% 22%;
+    --ring: 145 63% 49%;
+  }
+
+  /* ===== ROSÉ GOLD THEME (Blush glamour) ===== */
+  .theme-roseGold {
+    --background: 350 30% 97%;
+    --foreground: 350 25% 5%;
+    --card: 350 25% 95%;
+    --card-foreground: 350 25% 5%;
+    --popover: 350 30% 97%;
+    --popover-foreground: 350 25% 5%;
+    --primary: 350 42% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 18% 92%;
+    --secondary-foreground: 350 22% 12%;
+    --muted: 350 15% 90%;
+    --muted-foreground: 350 12% 38%;
+    --accent: 350 42% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 350 18% 58%;
+    --input: 350 18% 62%;
+    --ring: 350 42% 56%;
+  }
+
+  .dark.theme-roseGold,
+  .theme-roseGold.dark {
+    --background: 345 25% 8%;
+    --foreground: 350 20% 94%;
+    --card: 345 22% 12%;
+    --card-foreground: 350 20% 94%;
+    --popover: 345 22% 10%;
+    --popover-foreground: 350 20% 94%;
+    --primary: 350 55% 76%;
+    --primary-foreground: 345 25% 8%;
+    --secondary: 345 18% 18%;
+    --secondary-foreground: 350 16% 90%;
+    --muted: 345 16% 16%;
+    --muted-foreground: 350 12% 70%;
+    --accent: 350 55% 76%;
+    --accent-foreground: 345 25% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 345 18% 28%;
+    --input: 345 18% 24%;
+    --ring: 350 55% 76%;
+  }
+
+  /* ===== ULTRAVIOLET THEME (Electric holographic) ===== */
+  .theme-ultraviolet {
+    --background: 270 30% 97%;
+    --foreground: 270 35% 5%;
+    --card: 270 25% 95%;
+    --card-foreground: 270 35% 5%;
+    --popover: 270 30% 97%;
+    --popover-foreground: 270 35% 5%;
+    --primary: 263 70% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 20% 92%;
+    --secondary-foreground: 270 28% 12%;
+    --muted: 270 18% 90%;
+    --muted-foreground: 270 15% 38%;
+    --accent: 185 90% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 18% 58%;
+    --input: 270 18% 62%;
+    --ring: 263 70% 58%;
+  }
+
+  .dark.theme-ultraviolet,
+  .theme-ultraviolet.dark {
+    --background: 268 35% 7%;
+    --foreground: 270 25% 94%;
+    --card: 268 32% 11%;
+    --card-foreground: 270 25% 94%;
+    --popover: 268 32% 9%;
+    --popover-foreground: 270 25% 94%;
+    --primary: 263 83% 71%;
+    --primary-foreground: 268 35% 7%;
+    --secondary: 268 25% 17%;
+    --secondary-foreground: 270 20% 90%;
+    --muted: 268 22% 15%;
+    --muted-foreground: 270 15% 70%;
+    --accent: 185 90% 48%;
+    --accent-foreground: 268 35% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 268 22% 28%;
+    --input: 268 22% 24%;
+    --ring: 263 83% 71%;
+  }
+
+  /* ===== CARAMEL LATTE THEME (Warm espresso) ===== */
+  .theme-caramelLatte {
+    --background: 30 30% 97%;
+    --foreground: 25 40% 5%;
+    --card: 30 25% 95%;
+    --card-foreground: 25 40% 5%;
+    --popover: 30 30% 97%;
+    --popover-foreground: 25 40% 5%;
+    --primary: 30 55% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 20% 92%;
+    --secondary-foreground: 25 30% 12%;
+    --muted: 30 18% 90%;
+    --muted-foreground: 25 15% 38%;
+    --accent: 30 55% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 18% 58%;
+    --input: 30 18% 62%;
+    --ring: 30 55% 42%;
+  }
+
+  .dark.theme-caramelLatte,
+  .theme-caramelLatte.dark {
+    --background: 25 30% 8%;
+    --foreground: 30 25% 94%;
+    --card: 25 28% 12%;
+    --card-foreground: 30 25% 94%;
+    --popover: 25 28% 10%;
+    --popover-foreground: 30 25% 94%;
+    --primary: 30 55% 65%;
+    --primary-foreground: 25 30% 8%;
+    --secondary: 25 22% 18%;
+    --secondary-foreground: 30 20% 90%;
+    --muted: 25 20% 16%;
+    --muted-foreground: 30 15% 70%;
+    --accent: 30 55% 65%;
+    --accent-foreground: 25 30% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 25 22% 28%;
+    --input: 25 22% 24%;
+    --ring: 30 55% 65%;
+  }
+
+  /* ===== ICE QUEEN THEME (Crystalline frost) ===== */
+  .theme-iceQueen {
+    --background: 210 25% 97%;
+    --foreground: 215 30% 5%;
+    --card: 210 22% 95%;
+    --card-foreground: 215 30% 5%;
+    --popover: 210 25% 97%;
+    --popover-foreground: 215 30% 5%;
+    --primary: 200 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 18% 92%;
+    --secondary-foreground: 215 25% 12%;
+    --muted: 210 15% 90%;
+    --muted-foreground: 215 12% 38%;
+    --accent: 200 80% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 18% 58%;
+    --input: 210 18% 62%;
+    --ring: 200 80% 60%;
+  }
+
+  .dark.theme-iceQueen,
+  .theme-iceQueen.dark {
+    --background: 215 30% 7%;
+    --foreground: 210 22% 94%;
+    --card: 215 28% 11%;
+    --card-foreground: 210 22% 94%;
+    --popover: 215 28% 9%;
+    --popover-foreground: 210 22% 94%;
+    --primary: 200 80% 60%;
+    --primary-foreground: 215 30% 7%;
+    --secondary: 215 22% 17%;
+    --secondary-foreground: 210 18% 90%;
+    --muted: 215 20% 15%;
+    --muted-foreground: 210 12% 70%;
+    --accent: 200 80% 60%;
+    --accent-foreground: 215 30% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 22% 28%;
+    --input: 215 22% 24%;
+    --ring: 200 80% 60%;
+  }
+
+  /* ===== MIDNIGHT TOKYO THEME (Neon-lit streets) ===== */
+  .theme-midnightTokyo {
+    --background: 320 25% 97%;
+    --foreground: 315 30% 5%;
+    --card: 320 22% 95%;
+    --card-foreground: 315 30% 5%;
+    --popover: 320 25% 97%;
+    --popover-foreground: 315 30% 5%;
+    --primary: 330 85% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 320 18% 92%;
+    --secondary-foreground: 315 25% 12%;
+    --muted: 320 15% 90%;
+    --muted-foreground: 315 12% 38%;
+    --accent: 190 100% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 320 18% 58%;
+    --input: 320 18% 62%;
+    --ring: 330 85% 60%;
+  }
+
+  .dark.theme-midnightTokyo,
+  .theme-midnightTokyo.dark {
+    --background: 270 40% 5%;
+    --foreground: 320 20% 94%;
+    --card: 270 35% 9%;
+    --card-foreground: 320 20% 94%;
+    --popover: 270 35% 7%;
+    --popover-foreground: 320 20% 94%;
+    --primary: 330 85% 65%;
+    --primary-foreground: 270 40% 5%;
+    --secondary: 270 28% 16%;
+    --secondary-foreground: 320 18% 90%;
+    --muted: 270 25% 14%;
+    --muted-foreground: 320 12% 70%;
+    --accent: 190 100% 50%;
+    --accent-foreground: 270 40% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 25% 26%;
+    --input: 270 25% 22%;
+    --ring: 330 85% 65%;
+  }
+
+  /* ===== COSMIC RING THEME (Deep space with orbital rings) ===== */
+  .theme-cosmicRing {
+    --background: 250 25% 97%;
+    --foreground: 250 30% 5%;
+    --card: 250 22% 95%;
+    --card-foreground: 250 30% 5%;
+    --popover: 250 25% 97%;
+    --popover-foreground: 250 30% 5%;
+    --primary: 260 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 18% 92%;
+    --secondary-foreground: 250 25% 12%;
+    --muted: 250 15% 90%;
+    --muted-foreground: 250 12% 38%;
+    --accent: 180 100% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 250 18% 58%;
+    --input: 250 18% 62%;
+    --ring: 260 80% 65%;
+  }
+
+  .dark.theme-cosmicRing,
+  .theme-cosmicRing.dark {
+    --background: 255 45% 4%;
+    --foreground: 250 20% 94%;
+    --card: 255 40% 8%;
+    --card-foreground: 250 20% 94%;
+    --popover: 255 40% 6%;
+    --popover-foreground: 250 20% 94%;
+    --primary: 260 85% 72%;
+    --primary-foreground: 255 45% 4%;
+    --secondary: 255 30% 14%;
+    --secondary-foreground: 250 18% 90%;
+    --muted: 255 25% 12%;
+    --muted-foreground: 250 12% 70%;
+    --accent: 180 100% 50%;
+    --accent-foreground: 255 45% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 255 25% 24%;
+    --input: 255 25% 20%;
+    --ring: 260 85% 72%;
+  }
+
+  /* ===== HEX GRID THEME (Cyberpunk honeycomb) ===== */
+  .theme-hexGrid {
+    --background: 165 25% 97%;
+    --foreground: 165 30% 5%;
+    --card: 165 22% 95%;
+    --card-foreground: 165 30% 5%;
+    --popover: 165 25% 97%;
+    --popover-foreground: 165 30% 5%;
+    --primary: 160 100% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 165 18% 92%;
+    --secondary-foreground: 165 25% 12%;
+    --muted: 165 15% 90%;
+    --muted-foreground: 165 12% 38%;
+    --accent: 60 100% 40%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 165 18% 58%;
+    --input: 165 18% 62%;
+    --ring: 160 100% 45%;
+  }
+
+  .dark.theme-hexGrid,
+  .theme-hexGrid.dark {
+    --background: 170 40% 4%;
+    --foreground: 165 20% 94%;
+    --card: 170 35% 8%;
+    --card-foreground: 165 20% 94%;
+    --popover: 170 35% 6%;
+    --popover-foreground: 165 20% 94%;
+    --primary: 160 100% 50%;
+    --primary-foreground: 170 40% 4%;
+    --secondary: 170 30% 14%;
+    --secondary-foreground: 165 18% 90%;
+    --muted: 170 25% 12%;
+    --muted-foreground: 165 12% 70%;
+    --accent: 60 100% 55%;
+    --accent-foreground: 170 40% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 170 25% 22%;
+    --input: 170 25% 18%;
+    --ring: 160 100% 50%;
+  }
+
+  /* ===== PRISM WAVE THEME (Holographic rainbow) ===== */
+  .theme-prismWave {
+    --background: 280 25% 97%;
+    --foreground: 280 30% 5%;
+    --card: 280 22% 95%;
+    --card-foreground: 280 30% 5%;
+    --popover: 280 25% 97%;
+    --popover-foreground: 280 30% 5%;
+    --primary: 300 75% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 280 18% 92%;
+    --secondary-foreground: 280 25% 12%;
+    --muted: 280 15% 90%;
+    --muted-foreground: 280 12% 38%;
+    --accent: 180 85% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 280 18% 58%;
+    --input: 280 18% 62%;
+    --ring: 300 75% 55%;
+  }
+
+  .dark.theme-prismWave,
+  .theme-prismWave.dark {
+    --background: 285 40% 5%;
+    --foreground: 280 20% 94%;
+    --card: 285 35% 9%;
+    --card-foreground: 280 20% 94%;
+    --popover: 285 35% 7%;
+    --popover-foreground: 280 20% 94%;
+    --primary: 300 80% 68%;
+    --primary-foreground: 285 40% 5%;
+    --secondary: 285 28% 15%;
+    --secondary-foreground: 280 18% 90%;
+    --muted: 285 25% 13%;
+    --muted-foreground: 280 12% 70%;
+    --accent: 180 90% 55%;
+    --accent-foreground: 285 40% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 285 25% 25%;
+    --input: 285 25% 21%;
+    --ring: 300 80% 68%;
+  }
+
+  /* ===== NEBULA DUST THEME (Cosmic purple clouds) ===== */
+  .theme-nebulaDust {
+    --background: 290 25% 97%;
+    --foreground: 290 30% 5%;
+    --card: 290 22% 95%;
+    --card-foreground: 290 30% 5%;
+    --popover: 290 25% 97%;
+    --popover-foreground: 290 30% 5%;
+    --primary: 280 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 290 18% 92%;
+    --secondary-foreground: 290 25% 12%;
+    --muted: 290 15% 90%;
+    --muted-foreground: 290 12% 38%;
+    --accent: 340 80% 60%;
+    --accent-foreground: 290 30% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 290 18% 58%;
+    --input: 290 18% 62%;
+    --ring: 280 70% 50%;
+  }
+
+  .dark.theme-nebulaDust,
+  .theme-nebulaDust.dark {
+    --background: 280 50% 4%;
+    --foreground: 290 20% 94%;
+    --card: 280 45% 8%;
+    --card-foreground: 290 20% 94%;
+    --popover: 280 45% 6%;
+    --popover-foreground: 290 20% 94%;
+    --primary: 280 75% 65%;
+    --primary-foreground: 280 50% 4%;
+    --secondary: 280 35% 14%;
+    --secondary-foreground: 290 18% 90%;
+    --muted: 280 30% 12%;
+    --muted-foreground: 290 12% 70%;
+    --accent: 340 85% 65%;
+    --accent-foreground: 280 50% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 280 30% 24%;
+    --input: 280 30% 20%;
+    --ring: 280 75% 65%;
+  }
+
+  /* ===== MATRIX CODE THEME (Digital rain green) ===== */
+  .theme-matrixCode {
+    --background: 120 25% 97%;
+    --foreground: 120 30% 5%;
+    --card: 120 22% 95%;
+    --card-foreground: 120 30% 5%;
+    --popover: 120 25% 97%;
+    --popover-foreground: 120 30% 5%;
+    --primary: 120 100% 40%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 120 18% 92%;
+    --secondary-foreground: 120 25% 12%;
+    --muted: 120 15% 90%;
+    --muted-foreground: 120 12% 38%;
+    --accent: 120 100% 40%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 18% 58%;
+    --input: 120 18% 62%;
+    --ring: 120 100% 40%;
+  }
+
+  .dark.theme-matrixCode,
+  .theme-matrixCode.dark {
+    --background: 120 100% 2%;
+    --foreground: 120 60% 70%;
+    --card: 120 80% 4%;
+    --card-foreground: 120 60% 70%;
+    --popover: 120 80% 3%;
+    --popover-foreground: 120 60% 70%;
+    --primary: 120 100% 50%;
+    --primary-foreground: 120 100% 2%;
+    --secondary: 120 50% 10%;
+    --secondary-foreground: 120 50% 65%;
+    --muted: 120 40% 8%;
+    --muted-foreground: 120 40% 50%;
+    --accent: 120 100% 50%;
+    --accent-foreground: 120 100% 2%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 60% 15%;
+    --input: 120 50% 12%;
+    --ring: 120 100% 50%;
+  }
+
+  /* ===== LIQUID METAL THEME (Chrome mercury) ===== */
+  .theme-liquidMetal {
+    --background: 220 15% 97%;
+    --foreground: 220 20% 12%;
+    --card: 220 12% 95%;
+    --card-foreground: 220 20% 12%;
+    --popover: 220 15% 97%;
+    --popover-foreground: 220 20% 12%;
+    --primary: 220 10% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 10% 92%;
+    --secondary-foreground: 220 15% 25%;
+    --muted: 220 8% 90%;
+    --muted-foreground: 220 8% 45%;
+    --accent: 200 50% 60%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 60%;
+    --input: 220 10% 65%;
+    --ring: 220 10% 50%;
+  }
+
+  .dark.theme-liquidMetal,
+  .theme-liquidMetal.dark {
+    --background: 220 15% 6%;
+    --foreground: 220 10% 85%;
+    --card: 220 12% 10%;
+    --card-foreground: 220 10% 85%;
+    --popover: 220 12% 8%;
+    --popover-foreground: 220 10% 85%;
+    --primary: 220 15% 70%;
+    --primary-foreground: 220 15% 6%;
+    --secondary: 220 10% 16%;
+    --secondary-foreground: 220 8% 78%;
+    --muted: 220 8% 14%;
+    --muted-foreground: 220 8% 55%;
+    --accent: 200 50% 65%;
+    --accent-foreground: 220 15% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 26%;
+    --input: 220 10% 22%;
+    --ring: 220 15% 70%;
+  }
+
+  /* ===== CRYSTAL CAVE THEME (Amethyst geode) ===== */
+  .theme-crystalCave {
+    --background: 270 25% 97%;
+    --foreground: 270 30% 12%;
+    --card: 270 22% 95%;
+    --card-foreground: 270 30% 12%;
+    --popover: 270 25% 97%;
+    --popover-foreground: 270 30% 12%;
+    --primary: 280 60% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 18% 92%;
+    --secondary-foreground: 270 25% 25%;
+    --muted: 270 15% 90%;
+    --muted-foreground: 270 12% 45%;
+    --accent: 200 70% 60%;
+    --accent-foreground: 270 30% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 18% 60%;
+    --input: 270 18% 65%;
+    --ring: 280 60% 55%;
+  }
+
+  .dark.theme-crystalCave,
+  .theme-crystalCave.dark {
+    --background: 275 40% 5%;
+    --foreground: 270 20% 90%;
+    --card: 275 35% 9%;
+    --card-foreground: 270 20% 90%;
+    --popover: 275 35% 7%;
+    --popover-foreground: 270 20% 90%;
+    --primary: 280 65% 68%;
+    --primary-foreground: 275 40% 5%;
+    --secondary: 275 28% 15%;
+    --secondary-foreground: 270 18% 85%;
+    --muted: 275 25% 13%;
+    --muted-foreground: 270 12% 65%;
+    --accent: 200 75% 65%;
+    --accent-foreground: 275 40% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 275 25% 24%;
+    --input: 275 25% 20%;
+    --ring: 280 65% 68%;
+  }
+
+  /* ===== SOLAR FLARE THEME (Burning orange plasma) ===== */
+  .theme-solarFlare {
+    --background: 30 30% 97%;
+    --foreground: 20 35% 12%;
+    --card: 30 25% 95%;
+    --card-foreground: 20 35% 12%;
+    --popover: 30 30% 97%;
+    --popover-foreground: 20 35% 12%;
+    --primary: 25 100% 55%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 30 20% 92%;
+    --secondary-foreground: 20 28% 25%;
+    --muted: 30 18% 90%;
+    --muted-foreground: 20 15% 45%;
+    --accent: 45 100% 55%;
+    --accent-foreground: 20 35% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 18% 60%;
+    --input: 30 18% 65%;
+    --ring: 25 100% 55%;
+  }
+
+  .dark.theme-solarFlare,
+  .theme-solarFlare.dark {
+    --background: 15 50% 4%;
+    --foreground: 30 30% 92%;
+    --card: 15 45% 8%;
+    --card-foreground: 30 30% 92%;
+    --popover: 15 45% 6%;
+    --popover-foreground: 30 30% 92%;
+    --primary: 25 100% 60%;
+    --primary-foreground: 15 50% 4%;
+    --secondary: 15 35% 14%;
+    --secondary-foreground: 30 25% 88%;
+    --muted: 15 30% 12%;
+    --muted-foreground: 30 20% 65%;
+    --accent: 45 100% 60%;
+    --accent-foreground: 15 50% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 15 30% 22%;
+    --input: 15 30% 18%;
+    --ring: 25 100% 60%;
+  }
+
+  /* ===== QUANTUM FIELD THEME (Electric blue energy) ===== */
+  .theme-quantumField {
+    --background: 210 25% 97%;
+    --foreground: 210 30% 12%;
+    --card: 210 22% 95%;
+    --card-foreground: 210 30% 12%;
+    --popover: 210 25% 97%;
+    --popover-foreground: 210 30% 12%;
+    --primary: 200 100% 55%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 210 18% 92%;
+    --secondary-foreground: 210 25% 25%;
+    --muted: 210 15% 90%;
+    --muted-foreground: 210 12% 45%;
+    --accent: 280 80% 60%;
+    --accent-foreground: 210 30% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 18% 60%;
+    --input: 210 18% 65%;
+    --ring: 200 100% 55%;
+  }
+
+  .dark.theme-quantumField,
+  .theme-quantumField.dark {
+    --background: 215 50% 4%;
+    --foreground: 210 25% 92%;
+    --card: 215 45% 8%;
+    --card-foreground: 210 25% 92%;
+    --popover: 215 45% 6%;
+    --popover-foreground: 210 25% 92%;
+    --primary: 200 100% 60%;
+    --primary-foreground: 215 50% 4%;
+    --secondary: 215 35% 14%;
+    --secondary-foreground: 210 20% 88%;
+    --muted: 215 30% 12%;
+    --muted-foreground: 210 15% 65%;
+    --accent: 280 85% 65%;
+    --accent-foreground: 215 50% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 30% 22%;
+    --input: 215 30% 18%;
+    --ring: 200 100% 60%;
+  }
+
+  /* ===== ABYSSAL DEPTH THEME (Deep ocean darkness) ===== */
+  .theme-abyssalDepth {
+    --background: 210 30% 97%;
+    --foreground: 215 35% 12%;
+    --card: 210 25% 95%;
+    --card-foreground: 215 35% 12%;
+    --popover: 210 30% 97%;
+    --popover-foreground: 215 35% 12%;
+    --primary: 200 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 92%;
+    --secondary-foreground: 215 28% 25%;
+    --muted: 210 18% 90%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 180 80% 50%;
+    --accent-foreground: 215 35% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 18% 60%;
+    --input: 210 18% 65%;
+    --ring: 200 70% 45%;
+  }
+
+  .dark.theme-abyssalDepth,
+  .theme-abyssalDepth.dark {
+    --background: 220 60% 3%;
+    --foreground: 210 25% 85%;
+    --card: 220 55% 6%;
+    --card-foreground: 210 25% 85%;
+    --popover: 220 55% 4%;
+    --popover-foreground: 210 25% 85%;
+    --primary: 200 80% 55%;
+    --primary-foreground: 220 60% 3%;
+    --secondary: 220 40% 12%;
+    --secondary-foreground: 210 20% 80%;
+    --muted: 220 35% 10%;
+    --muted-foreground: 210 15% 55%;
+    --accent: 180 90% 45%;
+    --accent-foreground: 220 60% 3%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 35% 18%;
+    --input: 220 35% 14%;
+    --ring: 200 80% 55%;
+  }
+
+  /* ===== CYBERPUNK THEME (Neon pink & cyan) ===== */
+  .theme-cyberpunk {
+    --background: 310 25% 97%;
+    --foreground: 310 30% 8%;
+    --card: 310 22% 95%;
+    --card-foreground: 310 30% 8%;
+    --popover: 310 25% 97%;
+    --popover-foreground: 310 30% 8%;
+    --primary: 310 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 310 18% 92%;
+    --secondary-foreground: 310 25% 15%;
+    --muted: 310 15% 90%;
+    --muted-foreground: 310 12% 40%;
+    --accent: 185 90% 48%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 310 18% 60%;
+    --input: 310 18% 65%;
+    --ring: 310 85% 65%;
+  }
+
+  .dark.theme-cyberpunk,
+  .theme-cyberpunk.dark {
+    --background: 280 50% 4%;
+    --foreground: 310 25% 94%;
+    --card: 280 45% 8%;
+    --card-foreground: 310 25% 94%;
+    --popover: 280 45% 6%;
+    --popover-foreground: 310 25% 94%;
+    --primary: 310 85% 68%;
+    --primary-foreground: 280 50% 4%;
+    --secondary: 280 35% 15%;
+    --secondary-foreground: 310 22% 90%;
+    --muted: 280 30% 12%;
+    --muted-foreground: 310 15% 65%;
+    --accent: 185 90% 55%;
+    --accent-foreground: 280 50% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 280 30% 25%;
+    --input: 280 30% 20%;
+    --ring: 310 85% 68%;
+  }
+
+  /* ===== AURORA THEME (Northern lights greens/teals) ===== */
+  .theme-aurora {
+    --background: 160 25% 97%;
+    --foreground: 165 30% 8%;
+    --card: 160 22% 95%;
+    --card-foreground: 165 30% 8%;
+    --popover: 160 25% 97%;
+    --popover-foreground: 165 30% 8%;
+    --primary: 160 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 18% 92%;
+    --secondary-foreground: 165 25% 15%;
+    --muted: 160 15% 90%;
+    --muted-foreground: 165 12% 40%;
+    --accent: 280 65% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 18% 60%;
+    --input: 160 18% 65%;
+    --ring: 160 70% 45%;
+  }
+
+  .dark.theme-aurora,
+  .theme-aurora.dark {
+    --background: 170 40% 5%;
+    --foreground: 160 22% 94%;
+    --card: 170 35% 9%;
+    --card-foreground: 160 22% 94%;
+    --popover: 170 35% 7%;
+    --popover-foreground: 160 22% 94%;
+    --primary: 160 70% 55%;
+    --primary-foreground: 170 40% 5%;
+    --secondary: 170 28% 14%;
+    --secondary-foreground: 160 18% 90%;
+    --muted: 170 25% 12%;
+    --muted-foreground: 160 12% 65%;
+    --accent: 280 70% 65%;
+    --accent-foreground: 170 40% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 170 25% 24%;
+    --input: 170 25% 19%;
+    --ring: 160 70% 55%;
+  }
+
+  /* ===== MIDNIGHT THEME (Deep indigo blues) ===== */
+  .theme-midnight {
+    --background: 240 25% 97%;
+    --foreground: 245 30% 8%;
+    --card: 240 22% 95%;
+    --card-foreground: 245 30% 8%;
+    --popover: 240 25% 97%;
+    --popover-foreground: 245 30% 8%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 18% 92%;
+    --secondary-foreground: 245 25% 15%;
+    --muted: 240 15% 90%;
+    --muted-foreground: 245 12% 40%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 18% 60%;
+    --input: 240 18% 65%;
+    --ring: 239 84% 67%;
+  }
+
+  .dark.theme-midnight,
+  .theme-midnight.dark {
+    --background: 245 50% 5%;
+    --foreground: 240 22% 94%;
+    --card: 245 45% 9%;
+    --card-foreground: 240 22% 94%;
+    --popover: 245 45% 7%;
+    --popover-foreground: 240 22% 94%;
+    --primary: 239 84% 72%;
+    --primary-foreground: 245 50% 5%;
+    --secondary: 245 35% 14%;
+    --secondary-foreground: 240 18% 90%;
+    --muted: 245 30% 12%;
+    --muted-foreground: 240 12% 65%;
+    --accent: 239 84% 72%;
+    --accent-foreground: 245 50% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 245 30% 24%;
+    --input: 245 30% 19%;
+    --ring: 239 84% 72%;
+  }
+
+  /* ===== SAKURA THEME (Cherry blossom pink) ===== */
+  .theme-sakura {
+    --background: 340 30% 98%;
+    --foreground: 340 25% 8%;
+    --card: 340 25% 96%;
+    --card-foreground: 340 25% 8%;
+    --popover: 340 30% 98%;
+    --popover-foreground: 340 25% 8%;
+    --primary: 340 75% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 340 20% 92%;
+    --secondary-foreground: 340 22% 15%;
+    --muted: 340 16% 90%;
+    --muted-foreground: 340 12% 40%;
+    --accent: 340 75% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 340 18% 60%;
+    --input: 340 18% 65%;
+    --ring: 340 75% 65%;
+  }
+
+  .dark.theme-sakura,
+  .theme-sakura.dark {
+    --background: 340 35% 6%;
+    --foreground: 340 22% 94%;
+    --card: 340 32% 10%;
+    --card-foreground: 340 22% 94%;
+    --popover: 340 32% 8%;
+    --popover-foreground: 340 22% 94%;
+    --primary: 340 80% 72%;
+    --primary-foreground: 340 35% 6%;
+    --secondary: 340 25% 16%;
+    --secondary-foreground: 340 18% 90%;
+    --muted: 340 22% 14%;
+    --muted-foreground: 340 12% 65%;
+    --accent: 340 80% 72%;
+    --accent-foreground: 340 35% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 340 22% 25%;
+    --input: 340 22% 20%;
+    --ring: 340 80% 72%;
+  }
+
+  /* ===== VOLCANIC THEME (Molten reds/oranges) ===== */
+  .theme-volcanic {
+    --background: 10 30% 97%;
+    --foreground: 5 35% 8%;
+    --card: 10 25% 95%;
+    --card-foreground: 5 35% 8%;
+    --popover: 10 30% 97%;
+    --popover-foreground: 5 35% 8%;
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 10 20% 92%;
+    --secondary-foreground: 5 28% 15%;
+    --muted: 10 16% 90%;
+    --muted-foreground: 5 15% 40%;
+    --accent: 25 100% 55%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 10 18% 60%;
+    --input: 10 18% 65%;
+    --ring: 0 85% 55%;
+  }
+
+  .dark.theme-volcanic,
+  .theme-volcanic.dark {
+    --background: 5 50% 4%;
+    --foreground: 10 25% 94%;
+    --card: 5 45% 8%;
+    --card-foreground: 10 25% 94%;
+    --popover: 5 45% 6%;
+    --popover-foreground: 10 25% 94%;
+    --primary: 0 85% 60%;
+    --primary-foreground: 5 50% 4%;
+    --secondary: 5 35% 14%;
+    --secondary-foreground: 10 20% 90%;
+    --muted: 5 30% 12%;
+    --muted-foreground: 10 15% 65%;
+    --accent: 25 100% 60%;
+    --accent-foreground: 5 50% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 5 30% 22%;
+    --input: 5 30% 18%;
+    --ring: 0 85% 60%;
+  }
+
+  /* ===== ARCTIC THEME (Icy cyan/white) ===== */
+  .theme-arctic {
+    --background: 190 30% 98%;
+    --foreground: 195 25% 8%;
+    --card: 190 25% 96%;
+    --card-foreground: 195 25% 8%;
+    --popover: 190 30% 98%;
+    --popover-foreground: 195 25% 8%;
+    --primary: 185 80% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 190 20% 92%;
+    --secondary-foreground: 195 22% 15%;
+    --muted: 190 16% 90%;
+    --muted-foreground: 195 12% 40%;
+    --accent: 185 80% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 190 18% 60%;
+    --input: 190 18% 65%;
+    --ring: 185 80% 50%;
+  }
+
+  .dark.theme-arctic,
+  .theme-arctic.dark {
+    --background: 195 40% 5%;
+    --foreground: 190 25% 95%;
+    --card: 195 35% 9%;
+    --card-foreground: 190 25% 95%;
+    --popover: 195 35% 7%;
+    --popover-foreground: 190 25% 95%;
+    --primary: 185 85% 65%;
+    --primary-foreground: 195 40% 5%;
+    --secondary: 195 28% 14%;
+    --secondary-foreground: 190 20% 90%;
+    --muted: 195 25% 12%;
+    --muted-foreground: 190 15% 68%;
+    --accent: 185 85% 65%;
+    --accent-foreground: 195 40% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 195 25% 24%;
+    --input: 195 25% 19%;
+    --ring: 185 85% 65%;
+  }
+
+  /* ===== NEON THEME (Electric lime green) ===== */
+  .theme-neon {
+    --background: 80 25% 97%;
+    --foreground: 75 30% 8%;
+    --card: 80 22% 95%;
+    --card-foreground: 75 30% 8%;
+    --popover: 80 25% 97%;
+    --popover-foreground: 75 30% 8%;
+    --primary: 80 100% 45%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 80 18% 92%;
+    --secondary-foreground: 75 25% 15%;
+    --muted: 80 15% 90%;
+    --muted-foreground: 75 12% 40%;
+    --accent: 300 75% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 80 18% 60%;
+    --input: 80 18% 65%;
+    --ring: 80 100% 45%;
+  }
+
+  .dark.theme-neon,
+  .theme-neon.dark {
+    --background: 75 50% 3%;
+    --foreground: 80 35% 92%;
+    --card: 75 45% 7%;
+    --card-foreground: 80 35% 92%;
+    --popover: 75 45% 5%;
+    --popover-foreground: 80 35% 92%;
+    --primary: 80 100% 50%;
+    --primary-foreground: 75 50% 3%;
+    --secondary: 75 35% 12%;
+    --secondary-foreground: 80 30% 88%;
+    --muted: 75 30% 10%;
+    --muted-foreground: 80 20% 60%;
+    --accent: 300 80% 65%;
+    --accent-foreground: 75 50% 3%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 75 30% 20%;
+    --input: 75 30% 16%;
+    --ring: 80 100% 50%;
+  }
+
+  /* ===== ETHEREAL THEME (Soft pastels/lavender) ===== */
+  .theme-ethereal {
+    --background: 270 30% 98%;
+    --foreground: 270 20% 12%;
+    --card: 270 25% 96%;
+    --card-foreground: 270 20% 12%;
+    --popover: 270 30% 98%;
+    --popover-foreground: 270 20% 12%;
+    --primary: 270 60% 75%;
+    --primary-foreground: 270 20% 15%;
+    --secondary: 270 20% 93%;
+    --secondary-foreground: 270 18% 20%;
+    --muted: 270 16% 91%;
+    --muted-foreground: 270 12% 45%;
+    --accent: 310 55% 75%;
+    --accent-foreground: 310 20% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 18% 82%;
+    --input: 270 18% 88%;
+    --ring: 270 60% 75%;
+  }
+
+  .dark.theme-ethereal,
+  .theme-ethereal.dark {
+    --background: 270 30% 7%;
+    --foreground: 270 22% 94%;
+    --card: 270 28% 11%;
+    --card-foreground: 270 22% 94%;
+    --popover: 270 28% 9%;
+    --popover-foreground: 270 22% 94%;
+    --primary: 270 60% 78%;
+    --primary-foreground: 270 30% 7%;
+    --secondary: 270 22% 16%;
+    --secondary-foreground: 270 18% 90%;
+    --muted: 270 20% 14%;
+    --muted-foreground: 270 12% 65%;
+    --accent: 310 60% 78%;
+    --accent-foreground: 270 30% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 20% 25%;
+    --input: 270 20% 20%;
+    --ring: 270 60% 78%;
+  }
+
+  /* ===== RETRO THEME (80s synthwave pinks/cyans) ===== */
+  .theme-retro {
+    --background: 350 25% 97%;
+    --foreground: 345 28% 10%;
+    --card: 350 22% 95%;
+    --card-foreground: 345 28% 10%;
+    --popover: 350 25% 97%;
+    --popover-foreground: 345 28% 10%;
+    --primary: 345 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 18% 92%;
+    --secondary-foreground: 345 25% 18%;
+    --muted: 350 15% 90%;
+    --muted-foreground: 345 12% 42%;
+    --accent: 185 90% 48%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 350 18% 60%;
+    --input: 350 18% 65%;
+    --ring: 345 80% 60%;
+  }
+
+  .dark.theme-retro,
+  .theme-retro.dark {
+    --background: 270 40% 5%;
+    --foreground: 350 25% 94%;
+    --card: 270 36% 9%;
+    --card-foreground: 350 25% 94%;
+    --popover: 270 36% 7%;
+    --popover-foreground: 350 25% 94%;
+    --primary: 345 82% 68%;
+    --primary-foreground: 270 40% 5%;
+    --secondary: 270 28% 15%;
+    --secondary-foreground: 350 20% 90%;
+    --muted: 270 25% 13%;
+    --muted-foreground: 350 15% 65%;
+    --accent: 185 95% 55%;
+    --accent-foreground: 270 40% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 25% 25%;
+    --input: 270 25% 20%;
+    --ring: 345 82% 68%;
+  }
+
+  /* ===== MONOCHROME THEME (Elegant grayscale) ===== */
+  .theme-monochrome {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 96%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 0 0% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 18%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 80%;
+    --input: 0 0% 85%;
+    --ring: 0 0% 45%;
+  }
+
+  .dark.theme-monochrome,
+  .theme-monochrome.dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 94%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 94%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 0 0% 72%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 72%;
+    --accent-foreground: 0 0% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 24%;
+    --input: 0 0% 19%;
+    --ring: 0 0% 72%;
+  }
+
+  /* z-index stack - shared across all themes */
+  :root,
+  .dark {
+    --z-base: 1;
+    --z-canvas-overlay: 10;
+    --z-video-background: 50;
+    --z-overlays-below-video: 75;
+    --z-video-pip: 100;
+    --z-overlays-above-video: 150;
+    --z-draggable-element: 100;
+    --z-draggable-element-hover: 150;
+    --z-draggable-element-active: 200;
+    --z-caption: 999;
+    --z-fullscreen-canvas: 2000;
+    --z-floating-controls: 2010;
+    --z-floating-controls-dropdown: 2015;
+    --z-scene-tabs: 2020;
+    --z-floating-logo: 2020;
+    --z-floating-panel-trigger: 2020;
+    --z-ai-popover-trigger: 2020;
+    --z-floating-panel: 2025;
+    --z-floating-panel-dropdown: 2030;
+    --z-ai-popover-content: 2030;
+    --z-asset-popover: 2030;
+    --z-transition-popover: 2040;
+    --z-excalidraw-overlay: 4000;
+    --z-transition-popover-dropdown: 2050;
+    --z-dialog: 5000;
+    --z-sessions-panel: 5050;
+    --z-text-toolbar: 9990;
+    --z-loader: 9999;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* MODIFIED: Set base font-size to 14px */
+  html {
+    font-size: 14px;
+  }
+
+  /* Dark mode: ensure select/dropdown/popover containers have solid backgrounds */
+  .dark [data-radix-popper-content-wrapper],
+  .dark [data-radix-select-content],
+  .dark [data-radix-dropdown-menu-content] {
+    color-scheme: dark;
+  }
+
+  /* Icon hover - turn yellow (primary color) */
+  button:hover svg,
+  a:hover svg,
+  [role="button"]:hover svg,
+  .hover-icon-primary:hover svg {
+    color: hsl(var(--primary));
+    transition: color 0.15s ease;
+  }
+
+  /* Prevent icon hover color on already-active/selected items */
+  button[data-state="active"] svg,
+  button.active svg,
+  [aria-selected="true"] svg {
+    color: inherit;
+  }
+}
+
+@layer components {
+
+  /* Resize handles for Excalidraw overlay */
+  .resize-handle {
+    position: absolute;
+    user-select: none;
+    z-index: 10;
+  }
+
+  .resize-handle-top,
+  .resize-handle-bottom {
+    width: 100%;
+    height: 10px;
+  }
+
+  .resize-handle-left,
+  .resize-handle-right {
+    width: 10px;
+    height: 100%;
+  }
+
+  .resize-handle-corner {
+    width: 20px;
+    height: 20px;
+    z-index: 11;
+  }
+
+  /* Visual feedback on hover */
+  .group:hover .resize-handle::after {
+    content: "";
+    position: absolute;
+    background: hsl(var(--primary) / 0.3);
+    transition: background 0.2s;
+  }
+
+  .group:hover .resize-handle-top::after,
+  .group:hover .resize-handle-bottom::after {
+    width: 100%;
+    height: 3px;
+    left: 0;
+  }
+
+  .group:hover .resize-handle-top::after {
+    top: 3px;
+  }
+
+  .group:hover .resize-handle-bottom::after {
+    bottom: 3px;
+  }
+
+  .group:hover .resize-handle-left::after,
+  .group:hover .resize-handle-right::after {
+    width: 3px;
+    height: 100%;
+    top: 0;
+  }
+
+  .group:hover .resize-handle-left::after {
+    left: 3px;
+  }
+
+  .group:hover .resize-handle-right::after {
+    right: 3px;
+  }
+
+  .group:hover .resize-handle-corner::after {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Minimalistic & Modern Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--primary));
+  }
+
+  /* Sharp Panel Scrollbar - Override for floating panel */
+  .sharp-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .sharp-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--background) / 0.3);
+  }
+
+  .sharp-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.6);
+    border-radius: 0;
+  }
+
+  .sharp-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+
+  /* Onboarding animation */
+  @keyframes pulse-border {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 0 4px hsl(var(--primary) / 0.1);
+    }
+  }
+
+  .animate-pulse-border {
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  /* Sharp Panel Styles */
+  .sharp-panel {
+    --panel-bg: hsl(var(--background));
+    --panel-border: hsl(var(--border));
+    --panel-accent: hsl(var(--primary));
+  }
+
+  .sharp-button {
+    position: relative;
+    transition: all 0.15s ease;
+  }
+
+  .sharp-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+
+  .sharp-button:hover::before {
+    border-color: hsl(var(--primary) / 0.5);
+  }
+
+  .sharp-button.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 60%;
+    background: hsl(var(--primary));
+  }
+}
+
+.hide-cursor {
+  cursor: none;
+}
+
+body.cursor-inactive * {
+  cursor: none !important;
+}
+
+.aicp-content {
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+}
+
+/* Add to your index.css file - REPLACE the existing @keyframes section */
+
+@layer base {
+
+  /* Dissolve Animations */
+  @keyframes dissolve-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dissolve-out {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* Slide Animations - Left/Right */
+  @keyframes slide-in-from-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-out-to-left {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    to {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide-in-from-left {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-out-to-right {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Animation classes */
+  .animate-dissolve-in {
+    animation: dissolve-in forwards;
+  }
+
+  .animate-dissolve-out {
+    animation: dissolve-out forwards;
+  }
+
+  .animate-slide-in-from-right {
+    animation: slide-in-from-right forwards;
+  }
+
+  .animate-slide-out-to-left {
+    animation: slide-out-to-left forwards;
+  }
+
+  .animate-slide-in-from-left {
+    animation: slide-in-from-left forwards;
+  }
+
+  .animate-slide-out-to-right {
+    animation: slide-out-to-right forwards;
+  }
+
+  /* --- UPDATED: Animated Gradient Background (Black, White, Cyan-Blue) --- */
+  .animate-gradient-bg {
+    background: linear-gradient(-45deg, #000000, #1a1a1a, #2596be, #ffffff);
+    background-size: 400% 400%;
+    animation: gradient-flow 15s ease infinite;
+  }
+
+  @keyframes gradient-flow {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* ===== SOCIAL BANNER ANIMATIONS ===== */
+
+  /* Shimmer Effect - Moving highlight */
+  @keyframes banner-shimmer {
+    0% {
+      background-position: -200% center;
+    }
+
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  /* Pulse Glow - Pulsating border/shadow */
+  @keyframes banner-pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(var(--glow-color, 0, 255, 255), 0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 40px rgba(var(--glow-color, 0, 255, 255), 0.8), 0 0 60px rgba(var(--glow-color, 0, 255, 255), 0.4);
+    }
+  }
+
+  /* Neon Flicker - Subtle flicker effect */
+  @keyframes banner-neon-flicker {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    92% {
+      opacity: 1;
+    }
+
+    93% {
+      opacity: 0.8;
+    }
+
+    94% {
+      opacity: 1;
+    }
+
+    96% {
+      opacity: 0.9;
+    }
+
+    97% {
+      opacity: 1;
+    }
+  }
+
+  /* Float - Subtle up/down movement */
+  @keyframes banner-float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Holographic - Rainbow shift */
+  @keyframes banner-holographic {
+    0% {
+      filter: hue-rotate(0deg);
+    }
+
+    100% {
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  /* Border Rotate - Rotating gradient border */
+  @keyframes banner-border-rotate {
+    0% {
+      --angle: 0deg;
+    }
+
+    100% {
+      --angle: 360deg;
+    }
+  }
+
+  /* Scan Line - Retro CRT effect */
+  @keyframes banner-scan-line {
+    0% {
+      background-position: 0 0;
+    }
+
+    100% {
+      background-position: 0 100%;
+    }
+  }
+
+  /* Gradient Shift - Moving gradients */
+  @keyframes banner-gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Scale Pulse - Subtle breathing */
+  @keyframes banner-breathe {
+
+    0%,
+    100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  /* RGB Cycle - Gaming RGB effect */
+  @keyframes banner-rgb-cycle {
+    0% {
+      border-color: #ff0000;
+      box-shadow: 0 0 20px #ff0000;
+    }
+
+    16% {
+      border-color: #ff8800;
+      box-shadow: 0 0 20px #ff8800;
+    }
+
+    33% {
+      border-color: #ffff00;
+      box-shadow: 0 0 20px #ffff00;
+    }
+
+    50% {
+      border-color: #00ff00;
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    66% {
+      border-color: #0088ff;
+      box-shadow: 0 0 20px #0088ff;
+    }
+
+    83% {
+      border-color: #8800ff;
+      box-shadow: 0 0 20px #8800ff;
+    }
+
+    100% {
+      border-color: #ff0000;
+      box-shadow: 0 0 20px #ff0000;
+    }
+  }
+
+  /* Glitch Effect */
+  @keyframes banner-glitch {
+    0% {
+      transform: translate(0);
+    }
+
+    20% {
+      transform: translate(-2px, 2px);
+    }
+
+    40% {
+      transform: translate(-2px, -2px);
+    }
+
+    60% {
+      transform: translate(2px, 2px);
+    }
+
+    80% {
+      transform: translate(2px, -2px);
+    }
+
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  /* Cinematic Overlays */
+  @keyframes grain {
+    0% {
+      transform: translate(0, 0);
+    }
+
+    25% {
+      transform: translate(-2px, 3px);
+    }
+
+    50% {
+      transform: translate(3px, -1px);
+    }
+
+    75% {
+      transform: translate(-1px, -3px);
+    }
+
+    100% {
+      transform: translate(2px, 1px);
+    }
+  }
+
+  @keyframes flare-drift {
+    0% {
+      transform: translateX(-15%);
+      opacity: 0.6;
+    }
+
+    100% {
+      transform: translateX(15%);
+      opacity: 1;
+    }
+  }
+
+  @keyframes dolly-zoom {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes letterbox-breathe {
+
+    0%,
+    100% {
+      height: 12%;
+    }
+
+    50% {
+      height: 15%;
+    }
+  }
+
+  @keyframes handheld-shake {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+      transform: translate(1px, -1px) rotate(0.3deg);
+    }
+
+    50% {
+      transform: translate(-1px, 0.5px) rotate(-0.2deg);
+    }
+
+    75% {
+      transform: translate(0.5px, 1px) rotate(0.1deg);
+    }
+
+    100% {
+      transform: translate(-0.5px, -0.5px) rotate(-0.1deg);
+    }
+  }
+
+  @keyframes slow-dolly {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes tracking-pan {
+    0% {
+      transform: translateX(-2%);
+    }
+
+    100% {
+      transform: translateX(2%);
+    }
+  }
+
+  @keyframes steadicam-float {
+
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    25% {
+      transform: translate(0.5px, -0.3px);
+    }
+
+    75% {
+      transform: translate(-0.5px, 0.3px);
+    }
+  }
+
+  @keyframes crane-sweep {
+    0% {
+      transform: translateY(2%);
+    }
+
+    100% {
+      transform: translateY(-2%);
+    }
+  }
+
+  @keyframes orbit-rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes whip-pan {
+
+    0%,
+    40%,
+    100% {
+      transform: translateX(0);
+      filter: blur(0);
+    }
+
+    45%,
+    55% {
+      transform: translateX(5%);
+      filter: blur(2px);
+    }
+  }
+
+  @keyframes snap-zoom {
+
+    0%,
+    70% {
+      transform: scale(1);
+    }
+
+    80% {
+      transform: scale(1.15);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes hyperlapse-strobe {
+    0% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.85;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes timelapse-shift {
+
+    0%,
+    100% {
+      filter: brightness(1);
+    }
+
+    50% {
+      filter: brightness(1.1);
+    }
+  }
+
+  @keyframes rolling-scan {
+    0% {
+      transform: translateY(0);
+    }
+
+    100% {
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes parallax-drift {
+    0% {
+      transform: translateX(-1%);
+    }
+
+    100% {
+      transform: translateX(1%);
+    }
+  }
+
+  @keyframes drone-hover {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-1px);
+    }
+  }
+
+  @keyframes shoulder-bob {
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+      transform: translateY(1px) rotate(0.2deg);
+    }
+
+    75% {
+      transform: translateY(-0.5px) rotate(-0.15deg);
+    }
+  }
+
+  @keyframes crash-zoom {
+
+    0%,
+    60% {
+      transform: scale(1);
+    }
+
+    70% {
+      transform: scale(1.3);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes kinetic-shake {
+    0% {
+      transform: translate(0, 0);
+    }
+
+    25% {
+      transform: translate(2px, -1px);
+    }
+
+    50% {
+      transform: translate(-1px, 2px);
+    }
+
+    75% {
+      transform: translate(1px, -2px);
+    }
+
+    100% {
+      transform: translate(-2px, 1px);
+    }
+  }
+
+  @keyframes suspended-float {
+
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+
+    50% {
+      transform: translateY(-2px) scale(1.005);
+    }
+  }
+
+  @keyframes rack-focus {
+    0% {
+      mask: radial-gradient(ellipse 50% 50% at center, transparent 30%, black 80%);
+    }
+
+    100% {
+      mask: radial-gradient(ellipse 70% 70% at center, transparent 50%, black 100%);
+    }
+  }
+
+  @keyframes focus-breathe {
+
+    0%,
+    100% {
+      opacity: 0.5;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes focus-pull {
+    0% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes manual-drift {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    30% {
+      opacity: 0.8;
+    }
+
+    70% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes flicker {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.92;
+    }
+  }
+
+  @keyframes light-paint-drift {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(30deg);
+    }
+  }
+
+  @keyframes suspense-pulse {
+
+    0%,
+    100% {
+      opacity: 0.8;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes horror-zoom {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes hero-pullback {
+    0% {
+      transform: scale(1.05);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes abstract-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Cinematic Canvas Transform Animations */
+  @keyframes cinematic-handheld {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+      transform: translate(1.5px, -1px) rotate(0.4deg);
+    }
+
+    50% {
+      transform: translate(-1px, 0.5px) rotate(-0.3deg);
+    }
+
+    75% {
+      transform: translate(0.5px, 1.5px) rotate(0.2deg);
+    }
+
+    100% {
+      transform: translate(-0.5px, -0.5px) rotate(-0.2deg);
+    }
+  }
+
+  @keyframes cinematic-shoulder-bob {
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+      transform: translateY(2px) rotate(0.3deg);
+    }
+
+    75% {
+      transform: translateY(-1px) rotate(-0.2deg);
+    }
+  }
+
+  @keyframes cinematic-kinetic {
+    0% {
+      transform: translate(0, 0);
+    }
+
+    25% {
+      transform: translate(3px, -2px);
+    }
+
+    50% {
+      transform: translate(-2px, 3px);
+    }
+
+    75% {
+      transform: translate(2px, -3px);
+    }
+
+    100% {
+      transform: translate(-3px, 2px);
+    }
+  }
+
+  @keyframes cinematic-steadicam {
+
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+
+    25% {
+      transform: translate(1px, -0.5px);
+    }
+
+    75% {
+      transform: translate(-1px, 0.5px);
+    }
+  }
+
+  @keyframes cinematic-snap-zoom {
+
+    0%,
+    70% {
+      transform: scale(1);
+    }
+
+    80% {
+      transform: scale(1.2);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes cinematic-crash-zoom {
+
+    0%,
+    60% {
+      transform: scale(1);
+    }
+
+    70% {
+      transform: scale(1.4);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes cinematic-slow-dolly {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.08);
+    }
+  }
+
+  /* ===== COSMIC RING PULSE THEME ===== */
+  .theme-cosmicRingPulse {
+    --background: 330 35% 97%;
+    --foreground: 330 25% 10%;
+    --card: 330 30% 95%;
+    --card-foreground: 330 25% 10%;
+    --popover: 330 35% 97%;
+    --popover-foreground: 330 25% 10%;
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 330 25% 91%;
+    --secondary-foreground: 330 25% 20%;
+    --muted: 330 22% 89%;
+    --muted-foreground: 330 15% 42%;
+    --accent: 330 81% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 330 22% 65%;
+    --input: 330 22% 70%;
+    --ring: 330 81% 60%;
+  }
+
+  .dark.theme-cosmicRingPulse,
+  .theme-cosmicRingPulse.dark {
+    --background: 330 25% 6%;
+    --foreground: 330 15% 95%;
+    --card: 330 25% 10%;
+    --card-foreground: 330 15% 95%;
+    --popover: 330 25% 8%;
+    --popover-foreground: 330 15% 95%;
+    --primary: 330 81% 73%;
+    --primary-foreground: 330 25% 6%;
+    --secondary: 330 20% 18%;
+    --secondary-foreground: 330 15% 92%;
+    --muted: 330 20% 16%;
+    --muted-foreground: 330 10% 65%;
+    --accent: 330 81% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 330 20% 25%;
+    --input: 330 20% 20%;
+    --ring: 330 81% 73%;
+  }
+
+  /* ===== COSMIC RING DOUBLE THEME ===== */
+  .theme-cosmicRingDouble {
+    --background: 187 35% 97%;
+    --foreground: 187 25% 10%;
+    --card: 187 30% 95%;
+    --card-foreground: 187 25% 10%;
+    --popover: 187 35% 97%;
+    --popover-foreground: 187 25% 10%;
+    --primary: 187 92% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 187 25% 91%;
+    --secondary-foreground: 187 25% 20%;
+    --muted: 187 22% 89%;
+    --muted-foreground: 187 15% 42%;
+    --accent: 187 71% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 187 22% 65%;
+    --input: 187 22% 70%;
+    --ring: 187 71% 52%;
+  }
+
+  .dark.theme-cosmicRingDouble,
+  .theme-cosmicRingDouble.dark {
+    --background: 187 30% 6%;
+    --foreground: 187 15% 95%;
+    --card: 187 30% 10%;
+    --card-foreground: 187 15% 95%;
+    --popover: 187 30% 8%;
+    --popover-foreground: 187 15% 95%;
+    --primary: 187 92% 69%;
+    --primary-foreground: 187 30% 6%;
+    --secondary: 187 20% 18%;
+    --secondary-foreground: 187 15% 92%;
+    --muted: 187 20% 16%;
+    --muted-foreground: 187 10% 65%;
+    --accent: 187 71% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 187 20% 25%;
+    --input: 187 20% 20%;
+    --ring: 187 92% 69%;
+  }
+
+  /* ===== COSMIC RING SPIRAL THEME ===== */
+  .theme-cosmicRingSpiral {
+    --background: 263 35% 97%;
+    --foreground: 263 25% 10%;
+    --card: 263 30% 95%;
+    --card-foreground: 263 25% 10%;
+    --popover: 263 35% 97%;
+    --popover-foreground: 263 25% 10%;
+    --primary: 263 70% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 263 25% 91%;
+    --secondary-foreground: 263 25% 20%;
+    --muted: 263 22% 89%;
+    --muted-foreground: 263 15% 42%;
+    --accent: 263 90% 66%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 263 22% 65%;
+    --input: 263 22% 70%;
+    --ring: 263 90% 66%;
+  }
+
+  .dark.theme-cosmicRingSpiral,
+  .theme-cosmicRingSpiral.dark {
+    --background: 263 30% 6%;
+    --foreground: 263 15% 95%;
+    --card: 263 30% 10%;
+    --card-foreground: 263 15% 95%;
+    --popover: 263 30% 8%;
+    --popover-foreground: 263 15% 95%;
+    --primary: 263 70% 84%;
+    --primary-foreground: 263 30% 6%;
+    --secondary: 263 20% 18%;
+    --secondary-foreground: 263 15% 92%;
+    --muted: 263 20% 16%;
+    --muted-foreground: 263 10% 65%;
+    --accent: 263 90% 66%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 263 20% 25%;
+    --input: 263 20% 20%;
+    --ring: 263 70% 84%;
+  }
+
+  /* ===== COSMIC RING ECLIPSE THEME ===== */
+  .theme-cosmicRingEclipse {
+    --background: 43 40% 97%;
+    --foreground: 43 30% 10%;
+    --card: 43 35% 95%;
+    --card-foreground: 43 30% 10%;
+    --popover: 43 40% 97%;
+    --popover-foreground: 43 30% 10%;
+    --primary: 43 96% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 43 28% 91%;
+    --secondary-foreground: 43 25% 20%;
+    --muted: 43 25% 89%;
+    --muted-foreground: 43 18% 42%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 43 25% 65%;
+    --input: 43 25% 70%;
+    --ring: 38 92% 50%;
+  }
+
+  .dark.theme-cosmicRingEclipse,
+  .theme-cosmicRingEclipse.dark {
+    --background: 35 25% 6%;
+    --foreground: 43 15% 95%;
+    --card: 35 25% 10%;
+    --card-foreground: 43 15% 95%;
+    --popover: 35 25% 8%;
+    --popover-foreground: 43 15% 95%;
+    --primary: 43 96% 56%;
+    --primary-foreground: 35 25% 6%;
+    --secondary: 43 20% 18%;
+    --secondary-foreground: 43 15% 92%;
+    --muted: 43 20% 16%;
+    --muted-foreground: 43 10% 65%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 43 20% 25%;
+    --input: 43 20% 20%;
+    --ring: 43 96% 56%;
+  }
+
+  /* ===== COSMIC RING AURORA THEME ===== */
+  .theme-cosmicRingAurora {
+    --background: 160 35% 97%;
+    --foreground: 160 25% 10%;
+    --card: 160 30% 95%;
+    --card-foreground: 160 25% 10%;
+    --popover: 160 35% 97%;
+    --popover-foreground: 160 25% 10%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 25% 91%;
+    --secondary-foreground: 160 25% 20%;
+    --muted: 160 22% 89%;
+    --muted-foreground: 160 15% 42%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 22% 65%;
+    --input: 160 22% 70%;
+    --ring: 160 84% 39%;
+  }
+
+  .dark.theme-cosmicRingAurora,
+  .theme-cosmicRingAurora.dark {
+    --background: 160 30% 6%;
+    --foreground: 160 15% 95%;
+    --card: 160 30% 10%;
+    --card-foreground: 160 15% 95%;
+    --popover: 160 30% 8%;
+    --popover-foreground: 160 15% 95%;
+    --primary: 160 84% 65%;
+    --primary-foreground: 160 30% 6%;
+    --secondary: 160 20% 18%;
+    --secondary-foreground: 160 15% 92%;
+    --muted: 160 20% 16%;
+    --muted-foreground: 160 10% 65%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 20% 25%;
+    --input: 160 20% 20%;
+    --ring: 160 84% 65%;
+  }
+
+  /* ===== HEX GRID HONEYCOMB THEME ===== */
+  .theme-hexGridHoneycomb {
+    --background: 38 45% 97%;
+    --foreground: 38 30% 10%;
+    --card: 38 38% 95%;
+    --card-foreground: 38 30% 10%;
+    --popover: 38 45% 97%;
+    --popover-foreground: 38 30% 10%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 38 30% 90%;
+    --secondary-foreground: 38 25% 20%;
+    --muted: 38 25% 88%;
+    --muted-foreground: 38 18% 42%;
+    --accent: 28 80% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 25% 62%;
+    --input: 38 25% 68%;
+    --ring: 28 80% 52%;
+  }
+
+  .dark.theme-hexGridHoneycomb,
+  .theme-hexGridHoneycomb.dark {
+    --background: 30 30% 6%;
+    --foreground: 38 15% 95%;
+    --card: 30 30% 10%;
+    --card-foreground: 38 15% 95%;
+    --popover: 30 30% 8%;
+    --popover-foreground: 38 15% 95%;
+    --primary: 45 93% 47%;
+    --primary-foreground: 30 30% 6%;
+    --secondary: 38 20% 18%;
+    --secondary-foreground: 38 15% 92%;
+    --muted: 38 20% 16%;
+    --muted-foreground: 38 10% 65%;
+    --accent: 28 80% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 20% 25%;
+    --input: 38 20% 20%;
+    --ring: 45 93% 47%;
+  }
+
+  /* ===== HEX GRID CYBER THEME ===== */
+  .theme-hexGridCyber {
+    --background: 187 35% 97%;
+    --foreground: 187 25% 10%;
+    --card: 187 30% 95%;
+    --card-foreground: 187 25% 10%;
+    --popover: 187 35% 97%;
+    --popover-foreground: 187 25% 10%;
+    --primary: 187 71% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 187 25% 91%;
+    --secondary-foreground: 187 25% 20%;
+    --muted: 187 22% 89%;
+    --muted-foreground: 187 15% 42%;
+    --accent: 293 69% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 187 22% 65%;
+    --input: 187 22% 70%;
+    --ring: 187 71% 45%;
+  }
+
+  .dark.theme-hexGridCyber,
+  .theme-hexGridCyber.dark {
+    --background: 190 35% 5%;
+    --foreground: 187 15% 95%;
+    --card: 190 35% 9%;
+    --card-foreground: 187 15% 95%;
+    --popover: 190 35% 7%;
+    --popover-foreground: 187 15% 95%;
+    --primary: 187 92% 69%;
+    --primary-foreground: 190 35% 5%;
+    --secondary: 187 20% 18%;
+    --secondary-foreground: 187 15% 92%;
+    --muted: 187 20% 16%;
+    --muted-foreground: 187 10% 65%;
+    --accent: 293 69% 73%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 187 20% 25%;
+    --input: 187 20% 20%;
+    --ring: 187 92% 69%;
+  }
+
+  /* ===== HEX GRID NEON THEME ===== */
+  .theme-hexGridNeon {
+    --background: 292 35% 97%;
+    --foreground: 292 25% 10%;
+    --card: 292 30% 95%;
+    --card-foreground: 292 25% 10%;
+    --popover: 292 35% 97%;
+    --popover-foreground: 292 25% 10%;
+    --primary: 292 84% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 292 25% 91%;
+    --secondary-foreground: 292 25% 20%;
+    --muted: 292 22% 89%;
+    --muted-foreground: 292 15% 42%;
+    --accent: 292 91% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 292 22% 65%;
+    --input: 292 22% 70%;
+    --ring: 292 91% 58%;
+  }
+
+  .dark.theme-hexGridNeon,
+  .theme-hexGridNeon.dark {
+    --background: 295 35% 5%;
+    --foreground: 292 15% 95%;
+    --card: 295 35% 9%;
+    --card-foreground: 292 15% 95%;
+    --popover: 295 35% 7%;
+    --popover-foreground: 292 15% 95%;
+    --primary: 292 84% 73%;
+    --primary-foreground: 295 35% 5%;
+    --secondary: 292 20% 18%;
+    --secondary-foreground: 292 15% 92%;
+    --muted: 292 20% 16%;
+    --muted-foreground: 292 10% 65%;
+    --accent: 292 91% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 292 20% 25%;
+    --input: 292 20% 20%;
+    --ring: 292 84% 73%;
+  }
+
+  /* ===== HEX GRID ORBIT THEME ===== */
+  .theme-hexGridOrbit {
+    --background: 215 30% 97%;
+    --foreground: 215 25% 10%;
+    --card: 215 25% 95%;
+    --card-foreground: 215 25% 10%;
+    --popover: 215 30% 97%;
+    --popover-foreground: 215 25% 10%;
+    --primary: 215 40% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 22% 91%;
+    --secondary-foreground: 215 22% 20%;
+    --muted: 215 20% 89%;
+    --muted-foreground: 215 15% 42%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 62%;
+    --input: 215 20% 68%;
+    --ring: 199 89% 48%;
+  }
+
+  .dark.theme-hexGridOrbit,
+  .theme-hexGridOrbit.dark {
+    --background: 220 20% 7%;
+    --foreground: 215 15% 95%;
+    --card: 220 20% 11%;
+    --card-foreground: 215 15% 95%;
+    --popover: 220 20% 9%;
+    --popover-foreground: 215 15% 95%;
+    --primary: 215 25% 65%;
+    --primary-foreground: 220 20% 7%;
+    --secondary: 215 15% 18%;
+    --secondary-foreground: 215 15% 92%;
+    --muted: 215 15% 16%;
+    --muted-foreground: 215 10% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 15% 25%;
+    --input: 215 15% 20%;
+    --ring: 215 25% 65%;
+  }
+
+  /* ===== HEX GRID VORTEX THEME ===== */
+  .theme-hexGridVortex {
+    --background: 0 30% 97%;
+    --foreground: 0 25% 10%;
+    --card: 0 25% 95%;
+    --card-foreground: 0 25% 10%;
+    --popover: 0 30% 97%;
+    --popover-foreground: 0 25% 10%;
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 22% 91%;
+    --secondary-foreground: 0 22% 20%;
+    --muted: 0 20% 89%;
+    --muted-foreground: 0 15% 42%;
+    --accent: 21 90% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 20% 62%;
+    --input: 0 20% 68%;
+    --ring: 0 84% 55%;
+  }
+
+  .dark.theme-hexGridVortex,
+  .theme-hexGridVortex.dark {
+    --background: 0 25% 6%;
+    --foreground: 0 15% 95%;
+    --card: 0 25% 10%;
+    --card-foreground: 0 15% 95%;
+    --popover: 0 25% 8%;
+    --popover-foreground: 0 15% 95%;
+    --primary: 0 91% 71%;
+    --primary-foreground: 0 25% 6%;
+    --secondary: 0 20% 18%;
+    --secondary-foreground: 0 15% 92%;
+    --muted: 0 20% 16%;
+    --muted-foreground: 0 10% 65%;
+    --accent: 21 90% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 20% 25%;
+    --input: 0 20% 20%;
+    --ring: 0 91% 71%;
+  }
+
+  /* ===== PLASMA STORM THEME ===== */
+  .theme-plasmaStorm {
+    --background: 263 35% 97%;
+    --foreground: 263 28% 10%;
+    --card: 263 30% 95%;
+    --card-foreground: 263 28% 10%;
+    --popover: 263 35% 97%;
+    --popover-foreground: 263 28% 10%;
+    --primary: 263 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 263 25% 91%;
+    --secondary-foreground: 263 25% 20%;
+    --muted: 263 22% 89%;
+    --muted-foreground: 263 15% 42%;
+    --accent: 263 70% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 263 22% 65%;
+    --input: 263 22% 70%;
+    --ring: 263 70% 50%;
+  }
+
+  .dark.theme-plasmaStorm,
+  .theme-plasmaStorm.dark {
+    --background: 263 30% 6%;
+    --foreground: 263 15% 95%;
+    --card: 263 30% 10%;
+    --card-foreground: 263 15% 95%;
+    --popover: 263 30% 8%;
+    --popover-foreground: 263 15% 95%;
+    --primary: 263 84% 73%;
+    --primary-foreground: 263 30% 6%;
+    --secondary: 263 20% 18%;
+    --secondary-foreground: 263 15% 92%;
+    --muted: 263 20% 16%;
+    --muted-foreground: 263 10% 65%;
+    --accent: 263 84% 73%;
+    --accent-foreground: 263 30% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 263 20% 25%;
+    --input: 263 20% 20%;
+    --ring: 263 84% 73%;
+  }
+
+  /* ===== LASER GRID THEME ===== */
+  .theme-laserGrid {
+    --background: 0 28% 97%;
+    --foreground: 0 25% 10%;
+    --card: 0 24% 95%;
+    --card-foreground: 0 25% 10%;
+    --popover: 0 28% 97%;
+    --popover-foreground: 0 25% 10%;
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 22% 91%;
+    --secondary-foreground: 0 22% 20%;
+    --muted: 0 18% 89%;
+    --muted-foreground: 0 14% 42%;
+    --accent: 0 84% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 20% 62%;
+    --input: 0 20% 68%;
+    --ring: 0 84% 55%;
+  }
+
+  .dark.theme-laserGrid,
+  .theme-laserGrid.dark {
+    --background: 0 10% 4%;
+    --foreground: 0 15% 95%;
+    --card: 0 10% 8%;
+    --card-foreground: 0 15% 95%;
+    --popover: 0 10% 6%;
+    --popover-foreground: 0 15% 95%;
+    --primary: 0 91% 71%;
+    --primary-foreground: 0 10% 4%;
+    --secondary: 0 15% 15%;
+    --secondary-foreground: 0 15% 92%;
+    --muted: 0 15% 12%;
+    --muted-foreground: 0 10% 65%;
+    --accent: 0 91% 71%;
+    --accent-foreground: 0 10% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 15% 20%;
+    --input: 0 15% 15%;
+    --ring: 0 91% 71%;
+  }
+
+  /* ===== PARTICLE NOVA THEME ===== */
+  .theme-particleNova {
+    --background: 24 38% 97%;
+    --foreground: 24 28% 10%;
+    --card: 24 32% 95%;
+    --card-foreground: 24 28% 10%;
+    --popover: 24 38% 97%;
+    --popover-foreground: 24 28% 10%;
+    --primary: 24 95% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 24 25% 91%;
+    --secondary-foreground: 24 25% 20%;
+    --muted: 24 22% 89%;
+    --muted-foreground: 24 16% 42%;
+    --accent: 24 95% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 22% 62%;
+    --input: 24 22% 68%;
+    --ring: 24 95% 50%;
+  }
+
+  .dark.theme-particleNova,
+  .theme-particleNova.dark {
+    --background: 24 25% 6%;
+    --foreground: 24 15% 95%;
+    --card: 24 25% 10%;
+    --card-foreground: 24 15% 95%;
+    --popover: 24 25% 8%;
+    --popover-foreground: 24 15% 95%;
+    --primary: 24 94% 64%;
+    --primary-foreground: 24 25% 6%;
+    --secondary: 24 20% 18%;
+    --secondary-foreground: 24 15% 92%;
+    --muted: 24 20% 16%;
+    --muted-foreground: 24 10% 65%;
+    --accent: 24 94% 64%;
+    --accent-foreground: 24 25% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 20% 25%;
+    --input: 24 20% 20%;
+    --ring: 24 94% 64%;
+  }
+
+  /* ===== WAVEFORM PULSE THEME ===== */
+  .theme-waveformPulse {
+    --background: 142 30% 97%;
+    --foreground: 142 25% 10%;
+    --card: 142 25% 95%;
+    --card-foreground: 142 25% 10%;
+    --popover: 142 30% 97%;
+    --popover-foreground: 142 25% 10%;
+    --primary: 142 71% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 22% 91%;
+    --secondary-foreground: 142 22% 20%;
+    --muted: 142 20% 89%;
+    --muted-foreground: 142 15% 42%;
+    --accent: 142 71% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 142 20% 62%;
+    --input: 142 20% 68%;
+    --ring: 142 71% 40%;
+  }
+
+  .dark.theme-waveformPulse,
+  .theme-waveformPulse.dark {
+    --background: 142 25% 6%;
+    --foreground: 142 15% 95%;
+    --card: 142 25% 10%;
+    --card-foreground: 142 15% 95%;
+    --popover: 142 25% 8%;
+    --popover-foreground: 142 15% 95%;
+    --primary: 142 69% 58%;
+    --primary-foreground: 142 25% 6%;
+    --secondary: 142 20% 18%;
+    --secondary-foreground: 142 15% 92%;
+    --muted: 142 20% 16%;
+    --muted-foreground: 142 10% 65%;
+    --accent: 142 69% 58%;
+    --accent-foreground: 142 25% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 142 20% 25%;
+    --input: 142 20% 20%;
+    --ring: 142 69% 58%;
+  }
+
+  /* ===== HOLOGRAPHIC SHIFT THEME ===== */
+  .theme-holographicShift {
+    --background: 187 35% 97%;
+    --foreground: 187 28% 10%;
+    --card: 187 30% 95%;
+    --card-foreground: 187 28% 10%;
+    --popover: 187 35% 97%;
+    --popover-foreground: 187 28% 10%;
+    --primary: 187 100% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 187 25% 91%;
+    --secondary-foreground: 187 25% 20%;
+    --muted: 187 22% 89%;
+    --muted-foreground: 187 15% 42%;
+    --accent: 187 100% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 187 22% 62%;
+    --input: 187 22% 68%;
+    --ring: 187 100% 38%;
+  }
+
+  .dark.theme-holographicShift,
+  .theme-holographicShift.dark {
+    --background: 187 30% 6%;
+    --foreground: 187 15% 95%;
+    --card: 187 30% 10%;
+    --card-foreground: 187 15% 95%;
+    --popover: 187 30% 8%;
+    --popover-foreground: 187 15% 95%;
+    --primary: 187 100% 60%;
+    --primary-foreground: 187 30% 6%;
+    --secondary: 187 20% 18%;
+    --secondary-foreground: 187 15% 92%;
+    --muted: 187 20% 16%;
+    --muted-foreground: 187 10% 65%;
+    --accent: 187 100% 60%;
+    --accent-foreground: 187 30% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 187 20% 25%;
+    --input: 187 20% 20%;
+    --ring: 187 100% 60%;
+  }
+
+  /* ===== STARFIELD WARP THEME ===== */
+  .theme-starfieldWarp {
+    --background: 210 30% 97%;
+    --foreground: 210 25% 10%;
+    --card: 210 25% 95%;
+    --card-foreground: 210 25% 10%;
+    --popover: 210 30% 97%;
+    --popover-foreground: 210 25% 10%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 22% 91%;
+    --secondary-foreground: 210 22% 20%;
+    --muted: 210 20% 89%;
+    --muted-foreground: 210 15% 42%;
+    --accent: 217 91% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 62%;
+    --input: 210 20% 68%;
+    --ring: 217 91% 55%;
+  }
+
+  .dark.theme-starfieldWarp,
+  .theme-starfieldWarp.dark {
+    --background: 220 30% 4%;
+    --foreground: 210 15% 95%;
+    --card: 220 30% 8%;
+    --card-foreground: 210 15% 95%;
+    --popover: 220 30% 6%;
+    --popover-foreground: 210 15% 95%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 220 30% 4%;
+    --secondary: 210 20% 15%;
+    --secondary-foreground: 210 15% 92%;
+    --muted: 210 20% 12%;
+    --muted-foreground: 210 10% 65%;
+    --accent: 217 91% 65%;
+    --accent-foreground: 220 30% 4%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 20%;
+    --input: 210 20% 15%;
+    --ring: 217 91% 65%;
+  }
+
+  /* ===== ELECTRIC ARC THEME ===== */
+  .theme-electricArc {
+    --background: 217 32% 97%;
+    --foreground: 217 28% 10%;
+    --card: 217 28% 95%;
+    --card-foreground: 217 28% 10%;
+    --popover: 217 32% 97%;
+    --popover-foreground: 217 28% 10%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 22% 91%;
+    --secondary-foreground: 217 22% 20%;
+    --muted: 217 20% 89%;
+    --muted-foreground: 217 15% 42%;
+    --accent: 217 91% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 22% 62%;
+    --input: 217 22% 68%;
+    --ring: 217 91% 55%;
+  }
+
+  .dark.theme-electricArc,
+  .theme-electricArc.dark {
+    --background: 220 35% 5%;
+    --foreground: 217 15% 95%;
+    --card: 220 35% 9%;
+    --card-foreground: 217 15% 95%;
+    --popover: 220 35% 7%;
+    --popover-foreground: 217 15% 95%;
+    --primary: 217 91% 69%;
+    --primary-foreground: 220 35% 5%;
+    --secondary: 217 20% 16%;
+    --secondary-foreground: 217 15% 92%;
+    --muted: 217 20% 14%;
+    --muted-foreground: 217 10% 65%;
+    --accent: 217 91% 69%;
+    --accent-foreground: 220 35% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 20% 22%;
+    --input: 217 20% 18%;
+    --ring: 217 91% 69%;
+  }
+
+  /* ===== FLUID DYNAMICS THEME ===== */
+  .theme-fluidDynamics {
+    --background: 328 35% 97%;
+    --foreground: 328 25% 10%;
+    --card: 328 30% 95%;
+    --card-foreground: 328 25% 10%;
+    --popover: 328 35% 97%;
+    --popover-foreground: 328 25% 10%;
+    --primary: 328 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 328 25% 91%;
+    --secondary-foreground: 328 22% 20%;
+    --muted: 328 22% 89%;
+    --muted-foreground: 328 15% 42%;
+    --accent: 328 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 328 22% 65%;
+    --input: 328 22% 70%;
+    --ring: 328 83% 58%;
+  }
+
+  .dark.theme-fluidDynamics,
+  .theme-fluidDynamics.dark {
+    --background: 328 30% 6%;
+    --foreground: 328 15% 95%;
+    --card: 328 30% 10%;
+    --card-foreground: 328 15% 95%;
+    --popover: 328 30% 8%;
+    --popover-foreground: 328 15% 95%;
+    --primary: 328 76% 72%;
+    --primary-foreground: 328 30% 6%;
+    --secondary: 328 20% 18%;
+    --secondary-foreground: 328 15% 92%;
+    --muted: 328 20% 16%;
+    --muted-foreground: 328 10% 65%;
+    --accent: 328 76% 72%;
+    --accent-foreground: 328 30% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 328 20% 25%;
+    --input: 328 20% 20%;
+    --ring: 328 76% 72%;
+  }
+
+  /* ===== FRACTAL BLOOM THEME ===== */
+  .theme-fractalBloom {
+    --background: 168 30% 97%;
+    --foreground: 168 25% 10%;
+    --card: 168 25% 95%;
+    --card-foreground: 168 25% 10%;
+    --popover: 168 30% 97%;
+    --popover-foreground: 168 25% 10%;
+    --primary: 168 76% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 168 22% 91%;
+    --secondary-foreground: 168 22% 20%;
+    --muted: 168 20% 89%;
+    --muted-foreground: 168 15% 42%;
+    --accent: 168 76% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 168 20% 62%;
+    --input: 168 20% 68%;
+    --ring: 168 76% 38%;
+  }
+
+  .dark.theme-fractalBloom,
+  .theme-fractalBloom.dark {
+    --background: 168 30% 6%;
+    --foreground: 168 15% 95%;
+    --card: 168 30% 10%;
+    --card-foreground: 168 15% 95%;
+    --popover: 168 30% 8%;
+    --popover-foreground: 168 15% 95%;
+    --primary: 168 84% 55%;
+    --primary-foreground: 168 30% 6%;
+    --secondary: 168 20% 18%;
+    --secondary-foreground: 168 15% 92%;
+    --muted: 168 20% 16%;
+    --muted-foreground: 168 10% 65%;
+    --accent: 168 84% 55%;
+    --accent-foreground: 168 30% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 168 20% 25%;
+    --input: 168 20% 20%;
+    --ring: 168 84% 55%;
+  }
+
+  /* ===== GRAVITATIONAL LENS THEME ===== */
+  .theme-gravitationalLens {
+    --background: 243 32% 97%;
+    --foreground: 243 28% 10%;
+    --card: 243 28% 95%;
+    --card-foreground: 243 28% 10%;
+    --popover: 243 32% 97%;
+    --popover-foreground: 243 28% 10%;
+    --primary: 263 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 243 25% 91%;
+    --secondary-foreground: 243 22% 20%;
+    --muted: 243 22% 89%;
+    --muted-foreground: 243 15% 42%;
+    --accent: 263 70% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 243 22% 62%;
+    --input: 243 22% 68%;
+    --ring: 263 70% 50%;
+  }
+
+  .dark.theme-gravitationalLens,
+  .theme-gravitationalLens.dark {
+    --background: 243 45% 5%;
+    --foreground: 243 15% 95%;
+    --card: 243 45% 9%;
+    --card-foreground: 243 15% 95%;
+    --popover: 243 45% 7%;
+    --popover-foreground: 243 15% 95%;
+    --primary: 263 84% 68%;
+    --primary-foreground: 243 45% 5%;
+    --secondary: 243 25% 16%;
+    --secondary-foreground: 243 15% 92%;
+    --muted: 243 25% 14%;
+    --muted-foreground: 243 10% 65%;
+    --accent: 263 84% 68%;
+    --accent-foreground: 243 45% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 243 25% 22%;
+    --input: 243 25% 18%;
+    --ring: 263 84% 68%;
+  }
+
+  /* ===== MARBLE VEINS THEME ===== */
+  .theme-marbleVeins {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 15%;
+    --card: 0 0% 96%;
+    --card-foreground: 0 0% 15%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 15%;
+    --primary: 43 52% 58%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 25%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 43 52% 58%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 82%;
+    --input: 0 0% 88%;
+    --ring: 43 52% 58%;
+  }
+
+  .dark.theme-marbleVeins,
+  .theme-marbleVeins.dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 92%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 43 52% 65%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 43 52% 65%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 25%;
+    --input: 0 0% 20%;
+    --ring: 43 52% 65%;
+  }
+
+  /* ===== SILK RIPPLE THEME ===== */
+  .theme-silkRipple {
+    --background: 330 50% 98%;
+    --foreground: 330 20% 12%;
+    --card: 330 50% 96%;
+    --card-foreground: 330 20% 12%;
+    --popover: 330 50% 98%;
+    --popover-foreground: 330 20% 12%;
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 330 30% 92%;
+    --secondary-foreground: 330 20% 22%;
+    --muted: 330 25% 90%;
+    --muted-foreground: 330 15% 45%;
+    --accent: 330 81% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 330 25% 82%;
+    --input: 330 25% 88%;
+    --ring: 330 81% 60%;
+  }
+
+  .dark.theme-silkRipple,
+  .theme-silkRipple.dark {
+    --background: 330 25% 7%;
+    --foreground: 330 20% 94%;
+    --card: 330 25% 11%;
+    --card-foreground: 330 20% 94%;
+    --popover: 330 25% 9%;
+    --popover-foreground: 330 20% 94%;
+    --primary: 330 81% 72%;
+    --primary-foreground: 330 25% 7%;
+    --secondary: 330 20% 18%;
+    --secondary-foreground: 330 15% 90%;
+    --muted: 330 20% 16%;
+    --muted-foreground: 330 12% 65%;
+    --accent: 330 81% 72%;
+    --accent-foreground: 330 25% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 330 18% 25%;
+    --input: 330 18% 20%;
+    --ring: 330 81% 72%;
+  }
+
+  /* ===== MOIRE ELEGANCE THEME ===== */
+  .theme-moireElegance {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 94%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 96%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 0 0% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 88%;
+    --secondary-foreground: 0 0% 20%;
+    --muted: 0 0% 86%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 78%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 45%;
+  }
+
+  .dark.theme-moireElegance,
+  .theme-moireElegance.dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 0 0% 65%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 65%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 24%;
+    --input: 0 0% 19%;
+    --ring: 0 0% 65%;
+  }
+
+  /* ===== GOLD LEAF THEME ===== */
+  .theme-goldLeaf {
+    --background: 48 80% 97%;
+    --foreground: 35 40% 15%;
+    --card: 48 70% 95%;
+    --card-foreground: 35 40% 15%;
+    --popover: 48 80% 97%;
+    --popover-foreground: 35 40% 15%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 35 40% 10%;
+    --secondary: 45 50% 90%;
+    --secondary-foreground: 35 35% 22%;
+    --muted: 45 40% 88%;
+    --muted-foreground: 35 25% 42%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 35 40% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 45 35% 80%;
+    --input: 45 40% 86%;
+    --ring: 38 92% 50%;
+  }
+
+  .dark.theme-goldLeaf,
+  .theme-goldLeaf.dark {
+    --background: 35 30% 6%;
+    --foreground: 45 30% 92%;
+    --card: 35 28% 10%;
+    --card-foreground: 45 30% 92%;
+    --popover: 35 28% 8%;
+    --popover-foreground: 45 30% 92%;
+    --primary: 45 93% 58%;
+    --primary-foreground: 35 30% 6%;
+    --secondary: 35 22% 17%;
+    --secondary-foreground: 45 25% 88%;
+    --muted: 35 22% 15%;
+    --muted-foreground: 45 18% 62%;
+    --accent: 45 93% 58%;
+    --accent-foreground: 35 30% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 20% 24%;
+    --input: 35 20% 19%;
+    --ring: 45 93% 58%;
+  }
+
+  /* ===== INK WASH THEME ===== */
+  .theme-inkWash {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 95%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 97%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 0% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 90%;
+    --secondary-foreground: 0 0% 18%;
+    --muted: 0 0% 88%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 35%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 80%;
+    --input: 0 0% 86%;
+    --ring: 0 0% 35%;
+  }
+
+  .dark.theme-inkWash,
+  .theme-inkWash.dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 70%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 58%;
+    --accent: 0 0% 70%;
+    --accent-foreground: 0 0% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 22%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 70%;
+  }
+
+  /* ===== PEARL ESSENCE THEME ===== */
+  .theme-pearlEssence {
+    --background: 210 20% 99%;
+    --foreground: 210 15% 15%;
+    --card: 210 18% 97%;
+    --card-foreground: 210 15% 15%;
+    --popover: 210 20% 99%;
+    --popover-foreground: 210 15% 15%;
+    --primary: 213 27% 84%;
+    --primary-foreground: 210 20% 15%;
+    --secondary: 210 15% 93%;
+    --secondary-foreground: 210 12% 25%;
+    --muted: 210 12% 91%;
+    --muted-foreground: 210 10% 48%;
+    --accent: 213 27% 84%;
+    --accent-foreground: 210 20% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 12% 85%;
+    --input: 210 14% 90%;
+    --ring: 213 27% 84%;
+  }
+
+  .dark.theme-pearlEssence,
+  .theme-pearlEssence.dark {
+    --background: 210 15% 8%;
+    --foreground: 210 12% 94%;
+    --card: 210 15% 12%;
+    --card-foreground: 210 12% 94%;
+    --popover: 210 15% 10%;
+    --popover-foreground: 210 12% 94%;
+    --primary: 213 27% 75%;
+    --primary-foreground: 210 15% 8%;
+    --secondary: 210 12% 18%;
+    --secondary-foreground: 210 10% 88%;
+    --muted: 210 12% 16%;
+    --muted-foreground: 210 8% 62%;
+    --accent: 213 27% 75%;
+    --accent-foreground: 210 15% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 10% 24%;
+    --input: 210 10% 20%;
+    --ring: 213 27% 75%;
+  }
+
+  /* ===== VELVET NIGHT THEME ===== */
+  .theme-velvetNight {
+    --background: 243 30% 96%;
+    --foreground: 243 25% 12%;
+    --card: 243 28% 94%;
+    --card-foreground: 243 25% 12%;
+    --popover: 243 30% 96%;
+    --popover-foreground: 243 25% 12%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 243 22% 90%;
+    --secondary-foreground: 243 20% 22%;
+    --muted: 243 18% 88%;
+    --muted-foreground: 243 15% 45%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 243 16% 82%;
+    --input: 243 18% 88%;
+    --ring: 239 84% 67%;
+  }
+
+  .dark.theme-velvetNight,
+  .theme-velvetNight.dark {
+    --background: 243 47% 6%;
+    --foreground: 243 18% 94%;
+    --card: 243 47% 10%;
+    --card-foreground: 243 18% 94%;
+    --popover: 243 47% 8%;
+    --popover-foreground: 243 18% 94%;
+    --primary: 239 84% 72%;
+    --primary-foreground: 243 47% 6%;
+    --secondary: 243 25% 17%;
+    --secondary-foreground: 243 15% 90%;
+    --muted: 243 25% 15%;
+    --muted-foreground: 243 12% 62%;
+    --accent: 239 84% 72%;
+    --accent-foreground: 243 47% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 243 22% 23%;
+    --input: 243 22% 18%;
+    --ring: 239 84% 72%;
+  }
+
+  /* ===== CRYSTAL FACETS THEME ===== */
+  .theme-crystalFacets {
+    --background: 201 50% 98%;
+    --foreground: 201 25% 12%;
+    --card: 201 45% 96%;
+    --card-foreground: 201 25% 12%;
+    --popover: 201 50% 98%;
+    --popover-foreground: 201 25% 12%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 201 30% 92%;
+    --secondary-foreground: 201 22% 22%;
+    --muted: 201 25% 90%;
+    --muted-foreground: 201 18% 45%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 201 22% 82%;
+    --input: 201 25% 88%;
+    --ring: 199 89% 48%;
+  }
+
+  .dark.theme-crystalFacets,
+  .theme-crystalFacets.dark {
+    --background: 201 35% 6%;
+    --foreground: 201 20% 94%;
+    --card: 201 35% 10%;
+    --card-foreground: 201 20% 94%;
+    --popover: 201 35% 8%;
+    --popover-foreground: 201 20% 94%;
+    --primary: 199 89% 62%;
+    --primary-foreground: 201 35% 6%;
+    --secondary: 201 22% 17%;
+    --secondary-foreground: 201 18% 90%;
+    --muted: 201 22% 15%;
+    --muted-foreground: 201 15% 62%;
+    --accent: 199 89% 62%;
+    --accent-foreground: 201 35% 6%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 201 18% 24%;
+    --input: 201 18% 19%;
+    --ring: 199 89% 62%;
+  }
+
+  /* ===== LINEAR GRACE THEME ===== */
+  .theme-linearGrace {
+    --background: 0 0% 99%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 97%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 99%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 0 0% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 22%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 85%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 50%;
+  }
+
+  .dark.theme-linearGrace,
+  .theme-linearGrace.dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 94%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 94%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 0 0% 68%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 68%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 22%;
+    --input: 0 0% 17%;
+    --ring: 0 0% 68%;
+  }
+
+  /* ===== ZEN GARDEN THEME ===== */
+  .theme-zenGarden {
+    --background: 35 40% 98%;
+    --foreground: 30 15% 15%;
+    --card: 35 35% 96%;
+    --card-foreground: 30 15% 15%;
+    --popover: 35 40% 98%;
+    --popover-foreground: 30 15% 15%;
+    --primary: 30 6% 60%;
+    --primary-foreground: 30 15% 10%;
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 30 12% 25%;
+    --muted: 35 20% 90%;
+    --muted-foreground: 30 10% 45%;
+    --accent: 30 6% 60%;
+    --accent-foreground: 30 15% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 18% 82%;
+    --input: 35 22% 88%;
+    --ring: 30 6% 60%;
+  }
+
+  .dark.theme-zenGarden,
+  .theme-zenGarden.dark {
+    --background: 30 15% 7%;
+    --foreground: 35 20% 92%;
+    --card: 30 15% 11%;
+    --card-foreground: 35 20% 92%;
+    --popover: 30 15% 9%;
+    --popover-foreground: 35 20% 92%;
+    --primary: 45 70% 72%;
+    --primary-foreground: 30 15% 7%;
+    --secondary: 30 12% 17%;
+    --secondary-foreground: 35 15% 88%;
+    --muted: 30 12% 15%;
+    --muted-foreground: 35 10% 60%;
+    --accent: 45 70% 72%;
+    --accent-foreground: 30 15% 7%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 10% 23%;
+    --input: 30 10% 18%;
+    --ring: 45 70% 72%;
+  }
+}
+
+/* ========================================= */
+/* CINEMATIC SHOT ANIMATIONS                 */
+/* ========================================= */
+
+@keyframes cinematic-handheld {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(2px, 2px) rotate(0.5deg);
+  }
+
+  50% {
+    transform: translate(-2px, 1px) rotate(-0.5deg);
+  }
+
+  75% {
+    transform: translate(1px, -2px) rotate(0.2deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes cinematic-shoulder-bob {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(3px) rotate(0.5deg);
+  }
+
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  75% {
+    transform: translateY(2px) rotate(-0.5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes cinematic-kinetic {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-4px, 2px);
+  }
+
+  40% {
+    transform: translate(3px, -3px);
+  }
+
+  60% {
+    transform: translate(-2px, 4px);
+  }
+
+  80% {
+    transform: translate(4px, -2px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes cinematic-steadicam {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(5px, 2px);
+  }
+
+  50% {
+    transform: translate(0, 4px);
+  }
+
+  75% {
+    transform: translate(-5px, 2px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes cinematic-snap-zoom {
+
+  0%,
+  85% {
+    transform: scale(1);
+  }
+
+  90% {
+    transform: scale(1.4);
+  }
+
+  95% {
+    transform: scale(1.4);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cinematic-crash-zoom {
+
+  0%,
+  45% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.8);
+  }
+
+  55% {
+    transform: scale(1.8);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cinematic-slow-dolly {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes cinematic-osd-fade {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  100% {
+    opacity: 0.85;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ============================== */
+/* MOBILE APP STYLES (/m routes)  */
+/* ============================== */
+
+/* Mobile shell */
+.mobile-shell {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Safe area padding for notch/home indicator */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide scrollbar but keep scrolling */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Snap scroll for TikTok-style clips feed */
+.mobile-clips-feed > div {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+}
+
+.mobile-reel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Mobile bottom nav glassmorphism */
+.mobile-bottom-nav {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Mobile top bar glassmorphism */
+.mobile-top-bar {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Line clamp utilities (for mobile text truncation) */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Mobile tap highlight override */
+.mobile-shell * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth entrance animations for mobile pages */
+@keyframes mobile-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-shell main > * {
+  animation: mobile-fade-up 0.3s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOBILE DESIGN SYSTEM UTILITIES
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Safe Area Handling ──────────────────────────────────── */
+.mobile-safe-top {
+  padding-top: max(env(safe-area-inset-top, 0px), 12px);
+}
+.mobile-safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Touch Target — Minimum 44px (WCAG / Apple HIG) ──────── */
+.mobile-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.mobile-icon-btn:active {
+  transform: scale(0.92);
+  opacity: 0.8;
+}
+
+/* ── Glass Surfaces ──────────────────────────────────────── */
+.mobile-glass {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.mobile-glass-dark {
+  background: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.mobile-card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+.mobile-card:active {
+  transform: scale(0.98);
+}
+
+/* ── Scrolling ───────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Carousel Scrollbar Modern ────────────────────────────── */
+.carousel-scrollbar-modern {
+  scrollbar-width: none;
+}
+.carousel-scrollbar-modern::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Overscroll Behavior ─────────────────────────────────── */
+.mobile-shell {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Fluid Typography (scales from 360px to 768px) ──────── */
+.mobile-fluid-title {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.mobile-fluid-subtitle {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.mobile-fluid-body {
+  font-size: clamp(0.8125rem, 2vw, 0.9375rem);
+  line-height: 1.5;
+}
+.mobile-fluid-caption {
+  font-size: clamp(0.6875rem, 1.5vw, 0.8125rem);
+  line-height: 1.4;
+}
+
+/* ── Bottom Sheet Base ───────────────────────────────────── */
+.mobile-sheet {
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.2);
+}
+.mobile-sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 8px auto 4px;
+}
+
+/* ── Shimmer Loading Skeleton ────────────────────────────── */
+@keyframes mobile-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.mobile-skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.08) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: mobile-shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ── Studio-specific: Thumb Zone Indicator ───────────────── */
+.mobile-thumb-zone {
+  position: relative;
+}
+.mobile-thumb-zone::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ── Focus-visible for accessibility ─────────────────────── */
+.mobile-shell *:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Horizontal scroll snap (Instagram-style selectors) ──── */
+.mobile-scroll-snap {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 8px;
+  padding: 0 12px;
+}
+.mobile-scroll-snap::-webkit-scrollbar {
+  display: none;
+}
+.mobile-scroll-snap > * {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+}

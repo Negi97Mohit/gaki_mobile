@@ -1,0 +1,48 @@
+Role & Context:
+You are an Expert React Native & Expo developer specializing in modern, immersive streaming interfaces. I am building a mobile companion app for my existing web platform. The app name is "GAKI Studio".
+
+The Goal:
+Build the Phase 1 UI Scaffold for the main streaming screen. I have attached my web platform's icon.png, tailwind.config.ts, and index.css. You must strictly synchronize the mobile app's aesthetic to match these web brand tokens.
+
+Core Technical Stack:
+
+React Native with Expo (TypeScript)
+
+NativeWind v4 (Tailwind CSS for React Native)
+
+Zustand (for state management)
+
+expo-blur (for frosted glass effects)
+
+lucide-react-native (for icons)
+
+Execution Tasks:
+
+1. Brand Synchronization:
+Parse the attached tailwind.config.ts and index.css. Create a constants/colors.ts file that uses the exact hex codes for my dark mode background, foreground, primary (gold/accent), and borders. Use icon.png for the Expo app icon, adaptive icon, splash screen, and render it in a TopBranding.tsx component alongside the text "GAKI Studio".
+
+2. Immersive Layout (app/index.tsx):
+Hide all default Expo headers. The screen must be edge-to-edge full screen. Use the darkest brand background color as the base. Add a subtle simulated camera viewfinder overlay (rule-of-thirds grid lines, corner brackets).
+
+3. The Floating Navigation Pill (components/FloatingNav.tsx):
+Create a bottom navigation bar that floats above the bottom of the screen.
+
+CRITICAL: Use useSafeAreaInsets().bottom from react-native-safe-area-context to calculate the bottom position so it NEVER intersects with the OS home swipe indicator.
+
+Make it a rounded pill using <BlurView tint="dark" intensity={40} />.
+
+Include icons for Home, Vault, and Settings.
+
+Leave an empty 80px transparent spacer in the exact center of the pill.
+
+4. The Breakout Action Button (components/ActionButton.tsx):
+
+CRITICAL: This button must be rendered via absolute positioning outside of the BlurView's overflow: hidden container.
+
+Position it so its bottom half sits in the empty space of the nav pill, and its top half breaks completely above the nav bar.
+
+Default State: A massive, glowing button that says "Go Live" using the primary brand accent color.
+
+Create a Zustand store with an idle and desktop_live state. When tapped, toggle the state to desktop_live, changing the button text to "Take Over" and the color to an urgent orange.
+
+Please generate the complete project structure and files for this Phase 1 UI.

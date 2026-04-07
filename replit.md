@@ -4,6 +4,15 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### GAKI Studio (`artifacts/gaki-studio`)
+- Expo mobile app — immersive streaming companion UI
+- **Phase 1 UI Scaffold**: streaming screen with viewfinder overlay, floating nav pill, breakout action button
+- Brand tokens: dark background `#0a0a0a`, gold primary `#f5c518`, violet accent `#9d6feb`, live orange `#f97316`
+- State management: Zustand (`store/streamStore.ts`) — `idle` ↔ `desktop_live`
+- Key components: `TopBranding`, `ViewfinderOverlay`, `FloatingNav` (BlurView pill), `ActionButton` (breakout), `LiveIndicator`
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

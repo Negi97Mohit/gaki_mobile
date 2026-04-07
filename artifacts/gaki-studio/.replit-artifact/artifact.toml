@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "GAKI Studio"
+version = "1.0.0"
+id = "artifacts/gaki-studio"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 23130
+
+[services.development]
+run = "pnpm --filter @workspace/gaki-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/gaki-studio", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/gaki-studio", "run", "serve" ]
+
+[services.env]
+PORT = "23130"
+BASE_PATH = "/"
