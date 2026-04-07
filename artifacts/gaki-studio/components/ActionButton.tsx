@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import Animated, {
   useSharedValue,
@@ -11,6 +11,8 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useStreamStore } from "@/store/streamStore";
+import { useAuthStore } from "@/store/authStore";
+import { AuthModal } from "./AuthModal";
 import { NAV_HEIGHT } from "./FloatingNav";
 
 const BUTTON_SIZE = 72;
@@ -19,7 +21,10 @@ const BOTTOM_INSET_EXTRA = 16;
 export function ActionButton() {
   const insets = useSafeAreaInsets();
   const { state, toggle } = useStreamStore();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const isLive = state === "desktop_live";
+
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const pulseAnim = useSharedValue(1);
 
@@ -52,6 +57,13 @@ export function ActionButton() {
     if (Platform.OS !== "web") {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
     }
+
+    // Auth gate — block stream toggle if not logged in
+    if (!isAuthenticated) {
+      setShowAuthModal(true);
+      return;
+    }
+
     toggle();
   };
 
@@ -59,38 +71,38 @@ export function ActionButton() {
   const labelColor = isLive ? "#2596be" : "#B8B8B8";
 
   return (
-    <View style={[styles.wrapper, { bottom: buttonBottom }]}>
-      {/* Animated pulsing background glow */}
-      <Animated.View
-        style={[
-          styles.glow,
-          animatedGlowStyle,
-        ]}
+    <>
+      <View style={[styles.wrapper, { bottom: buttonBottom }]}>
+        {/* Animated pulsing background glow */}
+        <Animated.View style={[styles.glow, animatedGlowStyle]} />
+
+        {/* Sleek dark logo button */}
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={handlePress}
+          accessibilityRole="button"
+          accessibilityLabel={isLive ? "Take Over" : "Go Live"}
+          style={[styles.button, { borderColor }]}
+        >
+          <Image
+            source={require("@/assets/images/icon.png")}
+            style={styles.logo}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+
+        {/* State label floating below */}
+        <Text style={[styles.label, { color: labelColor }]}>
+          {isLive ? "Take Over" : "Go Live"}
+        </Text>
+      </View>
+
+      {/* Auth gate modal — rendered at root level to escape any clip containers */}
+      <AuthModal
+        visible={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
       />
-
-      {/* Sleek dark logo button */}
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={handlePress}
-        accessibilityRole="button"
-        accessibilityLabel={isLive ? "Take Over" : "Go Live"}
-        style={[
-          styles.button,
-          { borderColor },
-        ]}
-      >
-        <Image
-          source={require("@/assets/images/icon.png")}
-          style={styles.logo}
-          resizeMode="contain"
-        />
-      </TouchableOpacity>
-
-      {/* State label floating below */}
-      <Text style={[styles.label, { color: labelColor }]}>
-        {isLive ? "Take Over" : "Go Live"}
-      </Text>
-    </View>
+    </>
   );
 }
 
