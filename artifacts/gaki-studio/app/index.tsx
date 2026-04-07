@@ -11,9 +11,11 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ActionButton } from "@/components/ActionButton";
+import { AuthModal } from "@/components/AuthModal";
 import { FloatingNav } from "@/components/FloatingNav";
 import { LiveIndicator } from "@/components/LiveIndicator";
 import { TopBranding } from "@/components/TopBranding";
+import { UserMenu } from "@/components/UserMenu";
 import { ViewfinderOverlay } from "@/components/ViewfinderOverlay";
 import { useColors } from "@/hooks/useColors";
 
@@ -23,6 +25,8 @@ export default function StreamScreen() {
   const [activeTab, setActiveTab] = useState<"home" | "vault" | "settings">("home");
   const [permission, requestPermission] = useCameraPermissions();
 
+  const topPad = Platform.OS === "web" ? 67 : insets.top;
+
   // ── Permission loading state ──────────────────────────────────────────────
   if (Platform.OS !== "web" && !permission) {
     return <View style={[styles.root, { backgroundColor: colors.background }]} />;
@@ -30,7 +34,6 @@ export default function StreamScreen() {
 
   // ── Permission request screen ─────────────────────────────────────────────
   if (Platform.OS !== "web" && permission && !permission.granted) {
-    const topPad = insets.top + 20;
     return (
       <View style={[styles.root, styles.permScreen, { backgroundColor: colors.background }]}>
         <StatusBar style="light" />
@@ -58,28 +61,26 @@ export default function StreamScreen() {
 
       {/* Hardware camera layer (native only) */}
       {Platform.OS !== "web" ? (
-        <CameraView
-          style={StyleSheet.absoluteFillObject}
-          facing="front"
-        />
+        <CameraView style={StyleSheet.absoluteFillObject} facing="front" />
       ) : (
-        /* Web fallback — dark slate placeholder */
         <View style={[StyleSheet.absoluteFillObject, styles.webFallback]}>
           <Text style={styles.webFallbackText}>Camera unavailable on Web</Text>
         </View>
       )}
 
-      {/* Subtle darkening scrim so UI elements stay readable over bright feeds */}
+      {/* Scrim — darkens camera feed for UI legibility */}
       <View style={[StyleSheet.absoluteFillObject, styles.scrim]} />
 
-      {/* Viewfinder grid overlay — rule-of-thirds + corner brackets */}
+      {/* Viewfinder grid — rule-of-thirds + corner brackets */}
       <ViewfinderOverlay />
 
-      {/* Top branding row */}
-      <View style={styles.topRow}>
+      {/* ── Top row: branding (left) + UserMenu (right) ── */}
+      {/* pointerEvents="box-none" so the row wrapper never blocks camera touches */}
+      <View style={[styles.topRow, { paddingTop: topPad + 12, pointerEvents: "box-none" }]}>
         <TopBranding />
-        <View style={styles.liveWrapper}>
+        <View style={[styles.rightCluster, { pointerEvents: "box-none" }]}>
           <LiveIndicator />
+          <UserMenu />
         </View>
       </View>
 
@@ -88,6 +89,9 @@ export default function StreamScreen() {
 
       {/* Breakout action button — outside BlurView overflow */}
       <ActionButton />
+
+      {/* Auth modal — mounted at root level, driven by Zustand store */}
+      <AuthModal />
     </View>
   );
 }
@@ -96,7 +100,6 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
   },
-  // Permission screen
   permScreen: {
     alignItems: "center",
     justifyContent: "center",
@@ -126,7 +129,6 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 1,
   },
-  // Camera shell
   webFallback: {
     backgroundColor: "#0f172a",
     alignItems: "center",
@@ -140,13 +142,20 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.20)",
   },
   topRow: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
     flexDirection: "row",
-    alignItems: "flex-start",
+    alignItems: "center",
     justifyContent: "space-between",
-    paddingRight: 20,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+    zIndex: 50,
   },
-  liveWrapper: {
-    paddingTop: Platform.OS === "web" ? 77 : 60,
-    paddingRight: 4,
+  rightCluster: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
   },
 });

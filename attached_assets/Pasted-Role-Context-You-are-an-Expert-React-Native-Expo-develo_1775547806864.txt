@@ -1,0 +1,45 @@
+Role & Context:
+You are an Expert React Native & Expo developer with a strict eye for premium, minimalist, dark-mode UI/UX. We are implementing Phase 3.5: The Authentication Gate & Top Navigation for our streaming app.
+
+Design Tokens to strictly follow:
+
+Backgrounds: Deep true blacks (#0a0a0a) and frosted glass (BlurView with tint="dark").
+
+Primary Accent: Cerulean Blue (#2596be).
+
+Icons: lucide-react-native ONLY.
+
+Please execute the following 5 tasks in parallel:
+
+1. Create the Auth Store (store/authStore.ts):
+Create a Zustand store. It must contain: isAuthenticated (boolean, default false), isAuthModalVisible (boolean, default false), setAuthModalVisible (function), login (function setting auth to true), and logout (function setting auth to false).
+
+2. Build the Minimalist Auth Modal (components/AuthModal.tsx):
+Create a React Native <Modal visible={isAuthModalVisible} transparent animationType="fade">.
+
+The background must be an expo-blur <BlurView intensity={70} tint="dark"> filling the screen.
+
+The center card should be #0a0a0a with 90% opacity, rounded-3xl.
+
+DO NOT include the app name. Use elegant typography: A large, light-font title saying "Welcome", and a subtle subtitle "Sign in to access your stream."
+
+Include a subtle absolute-positioned Close button (Lucide X icon) at the top right.
+
+Include a massive Cerulean Blue (#2596be) "Continue" button that calls login() and closes the modal.
+
+3. Build the Top-Right User Menu (components/UserMenu.tsx):
+Create a component that reads isAuthenticated from the store.
+
+If false: Return a sleek, glassmorphic pill button saying "Sign In" that triggers setAuthModalVisible(true).
+
+If true: Return a circular profile avatar (using a Lucide User icon) with a border. When tapped, it opens an absolute-positioned dropdown menu below it containing a "Log Out" button (Lucide LogOut icon in red) that calls logout().
+
+4. Update the Gatekeeper (components/ActionButton.tsx):
+Update the main massive Action Button to import useAuthStore. Inside its onPress handler, check isAuthenticated. If false, call setAuthModalVisible(true) and return early so the camera state does NOT toggle.
+
+5. Wire the Layout (app/index.tsx):
+Update the main screen layout:
+
+Create an absolute-positioned top row (top-12, w-full, px-6, flex-row justify-between) to hold BOTH the <CaptionLogo /> (left) and the new <UserMenu /> (right). CRITICAL: Add pointerEvents="box-none" to this row wrapper so it doesn't block screen touches.
+
+Mount <AuthModal /> at the very bottom of the JSX tree, outside of any other positioning wrappers.

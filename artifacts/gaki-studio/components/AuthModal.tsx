@@ -1,85 +1,69 @@
 import { BlurView } from "expo-blur";
-import { Feather } from "@expo/vector-icons";
+import { X } from "lucide-react-native";
 import React from "react";
 import {
   Modal,
-  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 
-import { useColors } from "@/hooks/useColors";
 import { useAuthStore } from "@/store/authStore";
 
-interface AuthModalProps {
-  visible: boolean;
-  onClose: () => void;
-}
-
-export function AuthModal({ visible, onClose }: AuthModalProps) {
-  const colors = useColors();
+export function AuthModal() {
+  const isAuthModalVisible = useAuthStore((s) => s.isAuthModalVisible);
+  const setAuthModalVisible = useAuthStore((s) => s.setAuthModalVisible);
   const login = useAuthStore((s) => s.login);
 
-  const handleSignIn = () => {
+  const handleClose = () => setAuthModalVisible(false);
+
+  const handleContinue = () => {
     login();
-    onClose();
+    setAuthModalVisible(false);
   };
 
   return (
     <Modal
-      visible={visible}
+      visible={isAuthModalVisible}
       transparent
       animationType="fade"
-      onRequestClose={onClose}
+      onRequestClose={handleClose}
       statusBarTranslucent
     >
+      {/* Full-screen blur backdrop */}
+      <BlurView intensity={70} tint="dark" style={StyleSheet.absoluteFill} />
+
       <View style={styles.backdrop}>
-        {/* Glassmorphic card */}
-        <View style={[styles.card, { borderColor: colors.border }]}>
-          {Platform.OS === "ios" ? (
-            <BlurView intensity={60} tint="dark" style={StyleSheet.absoluteFill} />
-          ) : (
-            <View style={[StyleSheet.absoluteFill, styles.androidBlur, { backgroundColor: colors.card }]} />
-          )}
+        {/* Card */}
+        <View style={styles.card}>
+          {/* Close button */}
+          <TouchableOpacity
+            style={styles.closeBtn}
+            onPress={handleClose}
+            hitSlop={16}
+            accessibilityRole="button"
+            accessibilityLabel="Close"
+          >
+            <X size={18} color="rgba(255,255,255,0.4)" strokeWidth={2} />
+          </TouchableOpacity>
 
-          {/* Content */}
-          <View style={styles.content}>
-            {/* Close button */}
-            <TouchableOpacity style={styles.closeBtn} onPress={onClose} hitSlop={12}>
-              <Feather name="x" size={18} color={colors.mutedForeground} />
-            </TouchableOpacity>
+          {/* Typography */}
+          <Text style={styles.title}>Welcome</Text>
+          <Text style={styles.subtitle}>
+            Sign in to access your stream.
+          </Text>
 
-            {/* Lock icon */}
-            <View style={[styles.iconRing, { borderColor: "#2596be33", backgroundColor: "#2596be15" }]}>
-              <Feather name="lock" size={24} color="#2596be" />
-            </View>
-
-            <Text style={[styles.title, { color: colors.foreground }]}>
-              Sign in to GAKI Studio
-            </Text>
-
-            <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-              You must be logged in to connect to your desktop stream.
-            </Text>
-
-            {/* Sign In button */}
-            <TouchableOpacity
-              style={styles.signInBtn}
-              onPress={handleSignIn}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.signInText}>Sign In</Text>
-            </TouchableOpacity>
-
-            {/* Cancel */}
-            <TouchableOpacity onPress={onClose} activeOpacity={0.7} style={styles.cancelBtn}>
-              <Text style={[styles.cancelText, { color: colors.mutedForeground }]}>
-                Cancel
-              </Text>
-            </TouchableOpacity>
-          </View>
+          {/* Continue button */}
+          <TouchableOpacity
+            style={styles.continueBtn}
+            onPress={handleContinue}
+            activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityLabel="Continue"
+          >
+            <Text style={styles.continueText}>Continue</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </Modal>
@@ -89,71 +73,53 @@ export function AuthModal({ visible, onClose }: AuthModalProps) {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.65)",
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 28,
   },
   card: {
     width: "100%",
-    borderRadius: 24,
+    backgroundColor: "rgba(10,10,10,0.92)",
+    borderRadius: 28,
     borderWidth: 1,
-    overflow: "hidden",
-  },
-  androidBlur: {
-    opacity: 0.97,
-  },
-  content: {
-    padding: 28,
+    borderColor: "rgba(255,255,255,0.08)",
+    padding: 32,
     alignItems: "center",
-    gap: 14,
+    gap: 12,
   },
   closeBtn: {
-    alignSelf: "flex-end",
+    position: "absolute",
+    top: 18,
+    right: 18,
     padding: 4,
-    marginBottom: 4,
-  },
-  iconRing: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    borderWidth: 1.5,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 4,
   },
   title: {
-    fontSize: 20,
-    fontWeight: "700",
+    marginTop: 8,
+    fontSize: 34,
+    fontWeight: "300",
+    color: "#ffffff",
+    letterSpacing: 0.5,
     textAlign: "center",
-    letterSpacing: 0.2,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 15,
+    color: "rgba(255,255,255,0.45)",
     textAlign: "center",
-    lineHeight: 21,
-    paddingHorizontal: 8,
+    lineHeight: 22,
+    marginBottom: 8,
   },
-  signInBtn: {
+  continueBtn: {
     marginTop: 8,
     width: "100%",
-    paddingVertical: 16,
+    paddingVertical: 17,
     borderRadius: 40,
     backgroundColor: "#2596be",
     alignItems: "center",
   },
-  signInText: {
-    color: "#fff",
+  continueText: {
+    color: "#ffffff",
     fontSize: 15,
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 1.2,
-  },
-  cancelBtn: {
-    paddingVertical: 4,
-  },
-  cancelText: {
-    fontSize: 14,
-    fontWeight: "500",
+    fontWeight: "600",
+    letterSpacing: 0.8,
   },
 });
