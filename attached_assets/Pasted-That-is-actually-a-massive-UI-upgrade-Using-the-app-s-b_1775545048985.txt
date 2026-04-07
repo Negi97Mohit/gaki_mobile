@@ -1,0 +1,94 @@
+That is actually a massive UI upgrade. Using the app's brand mark as the central floating action button (instead of a generic standard button) is exactly how top-tier apps like TikTok, Instagram, and Discord structure their creation flows. It turns a boring utility into a premium branding moment.
+
+To fix this immediately without fighting Replit’s AI over styling, take manual control of the button component. Copy the code below and completely replace the contents of artifacts/mobile/components/ActionButton.tsx.
+
+This code will:
+
+Load your actual icon.png inside the button.
+
+Put the logo inside a sleek, dark circular container.
+
+Keep the Zustand state logic (changing between "Go Live" and "Take Over").
+
+Add a beautiful, animated pulsing glow behind the logo that switches from Gold (Idle) to Orange (Live).
+
+💻 Replace ActionButton.tsx exactly with this:
+TypeScript
+import React, { useEffect } from "react";
+import { TouchableOpacity, View, Image, Text } from "react-native";
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withRepeat, 
+  withTiming, 
+  withSequence 
+} from "react-native-reanimated";
+import { useStreamStore } from "../store/streamStore";
+
+export function ActionButton() {
+  // Uses Replit's generated store logic
+  const streamState = useStreamStore((state) => state.streamState);
+  const toggleStreamState = useStreamStore((state) => state.toggleStreamState || state.toggle); // Accommodate whatever Replit named it
+
+  const isLive = streamState === "desktop_live";
+
+  // The pulsing animation value
+  const pulseAnim = useSharedValue(1);
+
+  useEffect(() => {
+    if (isLive) {
+      pulseAnim.value = withRepeat(
+        withSequence(
+          withTiming(1.15, { duration: 1000 }),
+          withTiming(1, { duration: 1000 })
+        ),
+        -1, // Loop infinitely
+        true
+      );
+    } else {
+      pulseAnim.value = withTiming(1, { duration: 300 });
+    }
+  }, [isLive]);
+
+  // Dynamic styles for the background glow
+  const animatedGlowStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: pulseAnim.value }],
+    backgroundColor: isLive ? "rgba(249, 115, 22, 0.4)" : "rgba(245, 197, 24, 0.4)", // Orange vs Gold
+  }));
+
+  return (
+    <View className="items-center justify-center z-50">
+      {/* 1. The Animated Background Glow */}
+      <Animated.View
+        className="absolute rounded-full"
+        style={[{ width: 75, height: 75 }, animatedGlowStyle]}
+      />
+
+      {/* 2. The Sleek Logo Button */}
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={toggleStreamState}
+        className="w-[72px] h-[72px] rounded-full bg-[#0a0a0a] border-[1.5px] items-center justify-center z-10 shadow-2xl"
+        style={{ borderColor: isLive ? "#f97316" : "#f5c518" }}
+      >
+        <Image
+          source={require("../assets/images/icon.png")}
+          style={{ width: 34, height: 34 }}
+          resizeMode="contain"
+        />
+      </TouchableOpacity>
+
+      {/* 3. The State Label (Floats slightly below) */}
+      <Text 
+        className="absolute -bottom-6 text-[10px] font-black uppercase tracking-widest"
+        style={{ color: isLive ? "#f97316" : "#f5c518" }}
+      >
+        {isLive ? "Take Over" : "Go Live"}
+      </Text>
+    </View>
+  );
+}
+What to check after you save:
+Ensure your icon.png is actually located at artifacts/mobile/assets/images/icon.png. (Replit's output says it placed it there, so the require() path should work perfectly).
+
+Tap the button! You should see the sleek logo button instantly switch its border, text, and pulsing background from Gold to Orange.
