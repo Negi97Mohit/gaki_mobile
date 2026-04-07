@@ -1,0 +1,133 @@
+Here is exactly how we are going to apply that color and crack open Phase 3 to get your physical camera working!
+
+🗺️ Master Plan Progress
+[x] Phase 1 (UX): The Immersive UI Shell
+
+[x] Phase 2 (UX): State Mocking & Animations
+
+[🏃‍♂️ CURRENT] Phase 3 (Hardware): Local Camera Integration
+
+[ ] Phase 4 (Network): Ecosystem Bridge (Socket.io)
+
+[ ] Phase 5 (Feature): Seamless Handoff Payload
+
+Step 1: The Color Shift
+Let's update your Action Button so it uses your new signature blue when you go live.
+
+Open artifacts/mobile/components/ActionButton.tsx and replace the animatedGlowStyle and the TouchableOpacity border color with this updated logic:
+
+TypeScript
+  // Inside ActionButton.tsx...
+
+  // Dynamic styles for the background glow
+  const animatedGlowStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: pulseAnim.value }],
+    // Switches from Idle (Gold/Subtle) to Live (Your Signature Blue #2596be)
+    backgroundColor: isLive ? "rgba(37, 150, 190, 0.4)" : "rgba(245, 197, 24, 0.2)", 
+  }));
+
+  return (
+    <View className="items-center justify-center z-50">
+      <Animated.View
+        className="absolute rounded-full"
+        style={[{ width: 75, height: 75 }, animatedGlowStyle]}
+      />
+
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={toggleStreamState}
+        className="w-[72px] h-[72px] rounded-full bg-[#0a0a0a] border-[1.5px] items-center justify-center z-10 shadow-2xl"
+        // Update the border color here!
+        style={{ borderColor: isLive ? "#2596be" : "#474747" }}
+      >
+        <Image
+          source={require("../assets/images/icon.png")}
+          style={{ width: 34, height: 34 }}
+          resizeMode="contain"
+        />
+      </TouchableOpacity>
+
+      <Text 
+        className="absolute -bottom-6 text-[10px] font-black uppercase tracking-widest"
+        // Update the text color here!
+        style={{ color: isLive ? "#2596be" : "#B8B8B8" }}
+      >
+        {isLive ? "Take Over" : "Go Live"}
+      </Text>
+    </View>
+  );
+Step 2: Install Camera Hardware
+To access the physical hardware of the phone, we need to install Expo's official camera module.
+
+Open your terminal and ensure you are inside the artifacts/mobile directory.
+
+Run this command to install the module safely:
+
+Bash
+pnpm add expo-camera
+Step 3: Implement the Live Camera Feed
+Now we are going to replace that dark simulated background with your actual camera. We also have to add a screen that asks the user for permission the very first time they open the app.
+
+Open artifacts/mobile/app/index.tsx and completely replace it with this code:
+
+TypeScript
+import React from "react";
+import { View, StyleSheet, Text, TouchableOpacity, Platform } from "react-native";
+import { CameraView, useCameraPermissions } from "expo-camera";
+import { CaptionLogo } from "../components/CaptionLogo";
+import { FloatingNav } from "../components/FloatingNav";
+
+export default function MainScreen() {
+  // 1. Hardware Permissions Hook
+  const [permission, requestPermission] = useCameraPermissions();
+
+  // 2. Loading State
+  if (!permission) {
+    return <View className="flex-1 bg-black" />;
+  }
+
+  // 3. Permission Request Screen
+  if (!permission.granted) {
+    return (
+      <View className="flex-1 bg-black items-center justify-center px-6">
+        <Text className="text-white text-center text-lg font-bold mb-4">
+          Caption Cam needs access to your camera to broadcast.
+        </Text>
+        <TouchableOpacity 
+          onPress={requestPermission}
+          className="bg-[#2596be] px-8 py-4 rounded-full"
+        >
+          <Text className="text-white font-bold tracking-widest uppercase">Grant Permission</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
+  // 4. The Live Camera Shell
+  return (
+    <View className="flex-1 bg-black">
+      {/* 📸 THE HARDWARE LAYER */}
+      {Platform.OS === 'web' ? (
+        <View style={StyleSheet.absoluteFillObject} className="bg-slate-900 items-center justify-center">
+           <Text className="text-white/50">Camera unavailable on Web Emulator</Text>
+        </View>
+      ) : (
+        <CameraView 
+          style={StyleSheet.absoluteFillObject} 
+          facing="front"
+        />
+      )}
+
+      {/* 🌑 Subtle darkening overlay so white UI text remains readable over bright camera feeds */}
+      <View style={StyleSheet.absoluteFillObject} className="bg-black/20" pointerEvents="none" />
+      
+      {/* Top Left Branding */}
+      <View className="absolute top-12 left-0 z-50">
+        <CaptionLogo />
+      </View>
+
+      {/* Bottom Navigation & Action Button */}
+      <FloatingNav />
+    </View>
+  );
+}

@@ -41,8 +41,8 @@ export function ActionButton() {
   const animatedGlowStyle = useAnimatedStyle(() => ({
     transform: [{ scale: pulseAnim.value }],
     backgroundColor: isLive
-      ? "rgba(249, 115, 22, 0.4)"
-      : "rgba(245, 197, 24, 0.4)",
+      ? "rgba(37, 150, 190, 0.4)"
+      : "rgba(245, 197, 24, 0.2)",
   }));
 
   const bottomOffset = Platform.OS === "web" ? 34 : insets.bottom;
@@ -55,8 +55,8 @@ export function ActionButton() {
     toggle();
   };
 
-  const borderColor = isLive ? "#f97316" : "#f5c518";
-  const labelColor = isLive ? "#f97316" : "#f5c518";
+  const borderColor = isLive ? "#2596be" : "#474747";
+  const labelColor = isLive ? "#2596be" : "#B8B8B8";
 
   return (
     <View style={[styles.wrapper, { bottom: buttonBottom }]}>
