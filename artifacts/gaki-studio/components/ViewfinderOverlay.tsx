@@ -9,8 +9,8 @@ import { useColors } from "@/hooks/useColors";
  */
 export function ViewfinderOverlay() {
   const colors = useColors();
-  const lineColor = colors.viewfinderLine ?? "rgba(255,255,255,0.12)";
-  const bracketColor = colors.viewfinderBracket ?? "rgba(245,197,24,0.7)";
+  const lineColor = "rgba(37,150,190,0.18)";
+  const bracketColor = "#2596be";
 
   return (
     <View style={[StyleSheet.absoluteFill, { pointerEvents: "none" }]}>
