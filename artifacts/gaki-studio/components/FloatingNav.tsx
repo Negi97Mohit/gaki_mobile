@@ -1,5 +1,6 @@
 import { BlurView } from "expo-blur";
 import { Feather } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import React from "react";
 import {
   Platform,
@@ -16,6 +17,9 @@ const INACTIVE = "rgba(255,255,255,0.35)";
 interface FloatingNavProps {
   activeTab: "home" | "vault" | "settings";
   onTabPress: (tab: "home" | "vault" | "settings") => void;
+  isAuthenticated: boolean;
+  avatarUrl?: string;
+  onUserPress: () => void;
 }
 
 function NavTab({
@@ -45,7 +49,38 @@ function NavTab({
   );
 }
 
-export function FloatingNav({ activeTab, onTabPress }: FloatingNavProps) {
+function UserTab({
+  isAuthenticated,
+  avatarUrl,
+  onPress,
+}: {
+  isAuthenticated: boolean;
+  avatarUrl?: string;
+  onPress: () => void;
+}) {
+  return (
+    <TouchableOpacity
+      style={styles.tab}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={isAuthenticated ? "Account" : "Sign In"}
+    >
+      {isAuthenticated && avatarUrl ? (
+        <View style={styles.avatarRing}>
+          <Image source={{ uri: avatarUrl }} style={styles.avatarImg} contentFit="cover" />
+        </View>
+      ) : isAuthenticated ? (
+        <View style={styles.avatarRing}>
+          <Feather name="user" size={15} color="#fff" />
+        </View>
+      ) : (
+        <Feather name="user" size={22} color={INACTIVE} />
+      )}
+    </TouchableOpacity>
+  );
+}
+
+export function FloatingNav({ activeTab, onTabPress, isAuthenticated, avatarUrl, onUserPress }: FloatingNavProps) {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
 
@@ -64,8 +99,8 @@ export function FloatingNav({ activeTab, onTabPress }: FloatingNavProps) {
 
         <View style={styles.centerSpacer} />
 
-        <View style={styles.tab} />
         <NavTab icon="settings" tab="settings" activeTab={activeTab} onPress={() => onTabPress("settings")} label="Settings" />
+        <UserTab isAuthenticated={isAuthenticated} avatarUrl={avatarUrl} onPress={onUserPress} />
       </BlurView>
     </View>
   );
@@ -106,5 +141,20 @@ const styles = StyleSheet.create({
   },
   centerSpacer: {
     width: NAV_CENTER_SPACER,
+  },
+  avatarRing: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    borderWidth: 2,
+    borderColor: BLUE,
+    overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(37,150,190,0.2)",
+  },
+  avatarImg: {
+    width: 30,
+    height: 30,
   },
 });

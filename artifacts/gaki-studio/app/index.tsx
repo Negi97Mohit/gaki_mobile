@@ -15,8 +15,8 @@ import { AuthModal } from "@/components/AuthModal";
 import { FloatingNav } from "@/components/FloatingNav";
 import { LiveIndicator } from "@/components/LiveIndicator";
 import { TopBranding } from "@/components/TopBranding";
-import { UserMenu } from "@/components/UserMenu";
 import { ViewfinderOverlay } from "@/components/ViewfinderOverlay";
+import { useAuthStore } from "@/store/authStore";
 import { useColors } from "@/hooks/useColors";
 
 export default function StreamScreen() {
@@ -25,14 +25,25 @@ export default function StreamScreen() {
   const [activeTab, setActiveTab] = useState<"home" | "vault" | "settings">("home");
   const [permission, requestPermission] = useCameraPermissions();
 
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const user = useAuthStore((s) => s.user);
+  const setAuthModalVisible = useAuthStore((s) => s.setAuthModalVisible);
+  const logout = useAuthStore((s) => s.logout);
+
   const topPad = Platform.OS === "web" ? 67 : insets.top;
 
-  // ── Permission loading state ──────────────────────────────────────────────
+  const handleUserPress = () => {
+    if (isAuthenticated) {
+      logout();
+    } else {
+      setAuthModalVisible(true);
+    }
+  };
+
   if (Platform.OS !== "web" && !permission) {
     return <View style={[styles.root, { backgroundColor: colors.background }]} />;
   }
 
-  // ── Permission request screen ─────────────────────────────────────────────
   if (Platform.OS !== "web" && permission && !permission.granted) {
     return (
       <View style={[styles.root, styles.permScreen, { backgroundColor: colors.background }]}>
@@ -54,12 +65,10 @@ export default function StreamScreen() {
     );
   }
 
-  // ── Live camera shell ─────────────────────────────────────────────────────
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <StatusBar style="light" hidden={false} />
 
-      {/* Hardware camera layer (native only) */}
       {Platform.OS !== "web" ? (
         <CameraView style={StyleSheet.absoluteFillObject} facing="front" />
       ) : (
@@ -68,60 +77,44 @@ export default function StreamScreen() {
         </View>
       )}
 
-      {/* Scrim — darkens camera feed for UI legibility */}
       <View style={[StyleSheet.absoluteFillObject, styles.scrim]} />
 
-      {/* Viewfinder grid — rule-of-thirds + corner brackets */}
       <ViewfinderOverlay />
 
-      {/* ── Top row: branding (left) + UserMenu (right) ── */}
-      {/* pointerEvents="box-none" so the row wrapper never blocks camera touches */}
+      {/* Top row: branding + live indicator only */}
       <View style={[styles.topRow, { paddingTop: topPad + 12, pointerEvents: "box-none" }]}>
         <TopBranding />
         <View style={[styles.rightCluster, { pointerEvents: "box-none" }]}>
           <LiveIndicator />
-          <UserMenu />
         </View>
       </View>
 
-      {/* Floating frosted-glass nav pill */}
-      <FloatingNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <FloatingNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        isAuthenticated={isAuthenticated}
+        avatarUrl={user?.avatarUrl}
+        onUserPress={handleUserPress}
+      />
 
-      {/* Breakout action button — outside BlurView overflow */}
       <ActionButton />
 
-      {/* Auth modal — mounted at root level, driven by Zustand store */}
       <AuthModal />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
+  root: { flex: 1 },
   permScreen: {
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 32,
     gap: 16,
   },
-  permTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  permBody: {
-    fontSize: 15,
-    textAlign: "center",
-    lineHeight: 22,
-  },
-  permBtn: {
-    marginTop: 8,
-    paddingHorizontal: 32,
-    paddingVertical: 14,
-    borderRadius: 40,
-  },
+  permTitle: { fontSize: 20, fontWeight: "700", textAlign: "center" },
+  permBody: { fontSize: 15, textAlign: "center", lineHeight: 22 },
+  permBtn: { marginTop: 8, paddingHorizontal: 32, paddingVertical: 14, borderRadius: 40 },
   permBtnText: {
     color: "#fff",
     fontWeight: "700",
@@ -134,13 +127,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  webFallbackText: {
-    color: "rgba(255,255,255,0.3)",
-    fontSize: 14,
-  },
-  scrim: {
-    backgroundColor: "rgba(0,0,0,0.20)",
-  },
+  webFallbackText: { color: "rgba(255,255,255,0.3)", fontSize: 14 },
+  scrim: { backgroundColor: "rgba(0,0,0,0.20)" },
   topRow: {
     position: "absolute",
     top: 0,
