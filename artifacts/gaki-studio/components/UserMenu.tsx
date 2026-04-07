@@ -1,4 +1,5 @@
 import { BlurView } from "expo-blur";
+import { Image } from "expo-image";
 import { LogOut, User } from "lucide-react-native";
 import React, { useState } from "react";
 import {
@@ -14,6 +15,7 @@ export function UserMenu() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const setAuthModalVisible = useAuthStore((s) => s.setAuthModalVisible);
   const logout = useAuthStore((s) => s.logout);
+  const user = useAuthStore((s) => s.user);
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -34,7 +36,6 @@ export function UserMenu() {
 
   return (
     <View style={styles.avatarWrapper}>
-      {/* Avatar button */}
       <TouchableOpacity
         style={styles.avatar}
         onPress={() => setDropdownOpen((v) => !v)}
@@ -42,12 +43,26 @@ export function UserMenu() {
         accessibilityRole="button"
         accessibilityLabel="User menu"
       >
-        <User size={18} color="#ffffff" strokeWidth={1.5} />
+        {user?.avatarUrl ? (
+          <Image
+            source={{ uri: user.avatarUrl }}
+            style={styles.avatarImage}
+            contentFit="cover"
+          />
+        ) : (
+          <User size={18} color="#ffffff" strokeWidth={1.5} />
+        )}
       </TouchableOpacity>
 
-      {/* Dropdown */}
       {dropdownOpen && (
         <View style={styles.dropdown}>
+          {user && (
+            <View style={styles.dropdownHeader}>
+              <Text style={styles.dropdownName} numberOfLines={1}>{user.name}</Text>
+              <Text style={styles.dropdownEmail} numberOfLines={1}>{user.email}</Text>
+            </View>
+          )}
+          <View style={styles.dropdownDivider} />
           <TouchableOpacity
             style={styles.dropdownItem}
             onPress={() => {
@@ -68,7 +83,6 @@ export function UserMenu() {
 }
 
 const styles = StyleSheet.create({
-  // Unauthenticated — glassmorphic "Sign In" pill
   signInPill: {
     overflow: "hidden",
     borderRadius: 20,
@@ -85,7 +99,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     letterSpacing: 0.3,
   },
-  // Authenticated — circular avatar
   avatarWrapper: {
     alignItems: "flex-end",
   },
@@ -98,19 +111,42 @@ const styles = StyleSheet.create({
     borderColor: "#2596be",
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
   },
-  // Dropdown
+  avatarImage: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+  },
   dropdown: {
     position: "absolute",
     top: 46,
     right: 0,
     backgroundColor: "rgba(10,10,10,0.96)",
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.1)",
     overflow: "hidden",
-    minWidth: 130,
+    minWidth: 160,
     zIndex: 200,
+  },
+  dropdownHeader: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    gap: 2,
+  },
+  dropdownName: {
+    color: "#ffffff",
+    fontSize: 13,
+    fontWeight: "600",
+  },
+  dropdownEmail: {
+    color: "rgba(255,255,255,0.4)",
+    fontSize: 11,
+  },
+  dropdownDivider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: "rgba(255,255,255,0.08)",
   },
   dropdownItem: {
     flexDirection: "row",
